@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "haven-cat-tools",
+  "engines": {
+    "node": ">=22.7"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "check": "node save-tests.mjs && node access-tests.mjs && node mana-tests.mjs && node world-tests.mjs && node mirror-tests.mjs && node investigation-tests.mjs",
+    "revision": "node revision.mjs",
+    "verify": "node revision.mjs --check && node opening-tests.mjs && node release-tests.mjs && node recovery-tests.mjs",
+    "music": "node piano-tests.mjs && node performance-clock.mjs && node piano-mix-tests.mjs",
+    "archive": "node package.mjs",
+    "audio": "node audio-compat.mjs",
+    "offline": "node standalone.mjs",
+    "bake": "node bake.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.1",
+    "stb-vorbis": "0.0.8"
+  }
+}

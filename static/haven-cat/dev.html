@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><body style="margin:0;background:#789;overflow:hidden">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<canvas id="view" style="width:100vw;height:100vh;display:block"></canvas>
+<pre id="err" style="position:fixed;left:0;top:0;color:#fff"></pre>
+<script type="module">
+import { THREE, renderer, scene, camera, loadAssets, flat } from './engine.js';
+import { makeCritter } from './critter.js';
+try {
+await loadAssets();
+scene.background = new THREE.Color(0x9ab);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x556655, 1.5));
+const d = new THREE.DirectionalLight(0xffffff, 3); d.position.set(2, 4, 3); d.castShadow = true; scene.add(d);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), flat(0x6a8a5a)); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g);
+const q = new URLSearchParams(location.search);
+const speeds = (q.get('v') || '0,1.4,3.2,6.5').split(',').map(Number);
+const kind = q.get('k') || 'cat';
+const cs = speeds.map((v, i) => { const c = makeCritter(kind); c.group.position.set(0, 0, (i - (speeds.length - 1) / 2) * (kind === 'cat' ? 0.5 : 0.2)); c.group.rotation.y = Math.PI / 2; scene.add(c.group); return [c, v]; });
+const k = kind === 'cat' ? 1 : 0.35;
+const ang = +(q.get('a') || 0.5);
+camera.position.set(Math.sin(ang) * 1.6 * k, 0.55 * k, Math.cos(ang) * 1.9 * k); camera.lookAt(0, 0.15 * k, 0); camera.fov = 40; camera.updateProjectionMatrix();
+window.__step = (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) cs.forEach(([c, v]) => c.update(dt, v, 0, q.get('air') ? 1 : 0)); renderer.render(scene, camera); };
+window.__step(40); document.title = 'ready';
+} catch (e) { document.getElementById('err').textContent = e.stack; }
+</script></body></html>

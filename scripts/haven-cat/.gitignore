@@ -1,0 +1,6 @@
+node_modules/
+.venv/
+__pycache__/
+Haven-Cat.html
+Haven-Cat-web.zip
+.working-assets/

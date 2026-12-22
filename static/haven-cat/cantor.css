@@ -1,0 +1,167 @@
+body.examining #hud > :not(#cantorControls),
+body.examining #devBar {
+  visibility: hidden;
+}
+body.examining #view {
+  cursor: crosshair;
+}
+body.examining.adjustGlass #view {
+  cursor: ew-resize;
+}
+#cantorControls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 50%, #26100a22 70%, #0a0a0f91 112%),
+    linear-gradient(0deg, #0d0c11f5 0%, #100d10b5 6%, transparent 24%);
+  text-shadow:
+    0 1px 3px #15090c,
+    0 0 8px #21110c;
+  color: var(--milk);
+  padding: 0 max(13px, env(safe-area-inset-right)) max(15px, env(safe-area-inset-bottom))
+    max(13px, env(safe-area-inset-left));
+}
+#printLenses {
+  position: absolute;
+  display: flex;
+  gap: calc(var(--lens) * 0.145);
+  transform: translateY(-50%);
+  background: linear-gradient(#2f1912, #f8c461 26%, #754122 77%, #371f13) 50% 50% / 52% calc(var(--lens) * 0.117)
+    no-repeat;
+  filter: drop-shadow(1px 4px 5px #260d0380);
+}
+#printLenses::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--lens) * 0.072);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-36deg);
+  background: linear-gradient(0deg, #693316, #c68533 44%, #3f2416 45% 55%, #c99143 56%, #ffedb1);
+  box-shadow: 0 0 1px 1px #562c1c;
+}
+#printLenses canvas {
+  width: var(--lens);
+  aspect-ratio: 1;
+  background: #39231b;
+  outline: 2px solid #4c240f;
+  border: calc(var(--lens) * 0.022) solid #ffe19f;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #b7803c,
+    0 0 0 7px #673315;
+}
+.printFooter,
+.printTools,
+.printTools button {
+  display: flex;
+  align-items: center;
+}
+.printFooter {
+  width: min(90vw, 79rem);
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.printNote strong {
+  display: block;
+  font: italic 700 clamp(20px, 1.64vw, 32px) / 1.2 var(--serif);
+  color: #ffe9b6;
+}
+#printInput {
+  display: block;
+  font: 700 clamp(13px, 1vw, 18px) / 1.5 var(--sans);
+  padding-top: 0.25em;
+}
+.printTools {
+  flex-shrink: 0;
+  gap: clamp(12px, 2.2vw, 48px);
+}
+.printTools button {
+  gap: 0.41em;
+  pointer-events: auto;
+  min-height: 44px;
+  font: 900 clamp(14px, 1.12vw, 21px) / 1.2 var(--sans);
+  white-space: nowrap;
+  text-shadow: inherit;
+}
+.printTools kbd {
+  font-size: 0.94em;
+}
+#checkPrint:not(:disabled),
+.printTools button:hover {
+  color: #ffde8e;
+}
+#printInput,
+#checkPrint:disabled {
+  color: #f0e2cb;
+}
+#markCount {
+  font-variant-numeric: tabular-nums;
+}
+#cantorControls:not([data-input='keyboard']):not([data-input='pad']) [data-key='KeyE'],
+#cantorControls[data-input='touch'] kbd {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .printFooter {
+    width: 96vw;
+    flex-direction: column;
+    gap: 0.38rem;
+    text-align: center;
+  }
+  .printTools {
+    gap: 3vw;
+  }
+}
+@media (max-width: 570px) {
+  .printTools {
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+  .printTools button {
+    font-size: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.36em;
+  }
+  .printNote strong {
+    font-size: 21px;
+  }
+  #printInput {
+    font-size: 13px;
+  }
+  .printFooter {
+    gap: 0.73rem;
+  }
+}
+@media (max-height: 510px) {
+  #cantorControls {
+    padding-bottom: max(2px, env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, #0d0c11fb 0%, #100d10bd 10%, transparent 32%);
+  }
+  .printFooter {
+    flex-direction: row;
+    gap: 1.2rem;
+    text-align: left;
+  }
+  .printNote strong {
+    font-size: 17px;
+  }
+  #printInput {
+    font-size: 12px;
+    padding: 0;
+  }
+  .printTools {
+    gap: 1.3vw;
+  }
+  .printTools button {
+    font-size: 12px;
+  }
+}

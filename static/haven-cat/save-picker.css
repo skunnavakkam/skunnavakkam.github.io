@@ -1,0 +1,388 @@
+#filesPage {
+  --wash: #a4cdc2;
+  --rule: #c1dace40;
+  --row-height: clamp(86px, 14dvh, 7.25rem);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  gap: clamp(7px, 1.4vh, 0.82rem);
+  min-height: 0;
+  max-height: min(100%, 100dvh - 130px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: clamp(10px, 2.1vh, 1.25rem);
+  border-block: 1px solid #efd58f52;
+  scrollbar-color: #8fb1a2 transparent;
+  scrollbar-width: thin;
+}
+#filesPage .sf-row {
+  --paper: #16373a;
+  container-type: inline-size;
+  min-height: var(--row-height);
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(100deg, var(--paper) 25%, #102628);
+  border: 1px solid var(--rule);
+  border-radius: 2px 0.82rem 2px 0.82rem;
+  overflow: hidden;
+}
+#filesPage .sf-row.empty {
+  --paper: #122c30;
+  border-color: #bacabd24;
+}
+#filesPage .sf-row.playing {
+  --paper: #215055;
+  border-color: var(--edge);
+  background: linear-gradient(105deg, var(--paper) 25%, #163538);
+}
+#filesPage .sf-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  text-align: left;
+}
+#filesPage .sf-art {
+  flex: 0 0 min(26cqi, calc(var(--row-height) * 2.2));
+  height: auto;
+  align-self: stretch;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black 72%, transparent);
+  pointer-events: none;
+}
+#filesPage .empty .sf-art {
+  opacity: 0.8;
+}
+#filesPage .sf-copy {
+  display: grid;
+  align-content: center;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.56rem clamp(8px, 1.8cqi, 1.4rem);
+}
+#filesPage .sf-label {
+  color: var(--wash);
+  font-size: max(11px, 0.74rem);
+  line-height: 1.25;
+  letter-spacing: 0.115em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+#filesPage .sf-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 1.89rem/1.13 var(--serif);
+}
+#filesPage .empty .sf-name {
+  color: #d5e5d9;
+  font: italic 700 1.65rem/1.16 var(--serif);
+}
+#filesPage .sf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.08rem 0.65em;
+  color: #c5dad1;
+  line-height: 1.26;
+  font-size: max(12px, 0.9rem);
+}
+#filesPage .sf-meta span + time::before {
+  content: '·';
+  margin-right: 0.65em;
+}
+#filesPage .sf-mana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: #a3ead9;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+#filesPage .sf-mana svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+#filesPage .sf-meta:empty,
+#filesPage .sf-status:empty,
+#filesPage .sf-short {
+  display: none;
+}
+#filesPage .sf-go,
+#filesPage .sf-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.46rem;
+  font-size: max(13px, 1rem);
+  line-height: 1;
+  font-weight: 900;
+  color: var(--wash);
+}
+#filesPage .sf-go {
+  margin-left: auto;
+  padding: 0.48rem 0.83rem;
+  border-radius: 2rem;
+  margin-right: 0.88rem;
+}
+#filesPage .sf-go svg,
+#filesPage .sf-action svg {
+  width: 1.27em;
+  height: 1.27em;
+}
+#filesPage .sf-action {
+  padding-inline: 0.8rem;
+}
+#filesPage .sf-row > .sf-action {
+  position: relative;
+  width: max(56px, 7.15rem);
+  font-size: max(13px, 0.92rem);
+}
+#filesPage .sf-row > .sf-action::before {
+  content: '';
+  position: absolute;
+  top: 26%;
+  bottom: 26%;
+  left: 0;
+  width: 1px;
+  background: var(--rule);
+}
+#filesPage .sf-row > .sf-more svg {
+  width: 1.76rem;
+  height: 1.76rem;
+}
+#filesPage .playing .sf-go,
+#filesPage .playing .sf-label,
+#filesPage .sf-accept {
+  color: var(--gold);
+}
+#filesPage .sf-tools {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0.47rem 0.65rem 0.47rem 0;
+}
+#filesPage .sf-tools button {
+  min-width: 42px;
+  min-height: 44px;
+  border-radius: 4px;
+}
+#filesPage .sf-tools .sf-close {
+  padding-inline: 0.3rem;
+}
+#filesPage .sf-tools span {
+  max-width: 14em;
+  font-size: 1rem;
+  line-height: 1.3;
+  margin-right: 0.6rem;
+}
+#filesPage .sf-tools input {
+  background: #091f23;
+  color: var(--milk);
+  border: 1px solid #96c9be;
+  border-radius: 3px;
+  font: 700 max(16px, 1rem)/1.2 var(--sans);
+  padding: 0.56em;
+  width: 14em;
+  min-width: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#filesPage .sf-tools .sf-erase {
+  color: #ffcdaf;
+  border: 1px solid #ffcdaf85;
+}
+#filesPage .sf-status {
+  grid-column: 1 / -1;
+  color: #ffe6a6;
+  font-size: max(13px, 0.95rem);
+  text-align: center;
+}
+#filesPage button:focus-visible {
+  outline: 2px solid #fff5bc;
+  outline-offset: -4px;
+}
+#filesPage button.sf-main:focus-visible {
+  outline: 0;
+  background: #fffafa09;
+}
+#filesPage button.sf-main:focus-visible .sf-go {
+  background: var(--gold);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  #filesPage button:hover {
+    background: #fff5bf0d;
+    color: var(--gold);
+  }
+  #filesPage button:hover .sf-go,
+  #filesPage button:hover .sf-name {
+    color: var(--gold);
+  }
+}
+@media (max-height: 650px) {
+  #filesPage {
+    --row-height: clamp(72px, 18dvh, 86px);
+    max-height: min(100%, 100dvh - 70px);
+    padding-block: 7px;
+    gap: 5px;
+  }
+}
+@container (max-width: 760px) {
+  #filesPage .sf-row[data-mode] {
+    flex-direction: column;
+  }
+  #filesPage [data-mode] .sf-main {
+    flex: none;
+    min-height: calc(var(--row-height) - 4px);
+  }
+  #filesPage .sf-tools {
+    padding: 4px 6px;
+    border-top: 1px solid var(--rule);
+  }
+  #filesPage .sf-tools input,
+  #filesPage .sf-tools span {
+    flex: 1;
+    max-width: none;
+  }
+  #filesPage .sf-tools button {
+    padding-inline: 0.57rem;
+  }
+  #filesPage .sf-tools .sf-close {
+    margin-left: auto;
+  }
+  #filesPage .sf-label {
+    letter-spacing: 0.08em;
+  }
+  #filesPage .sf-name {
+    font-size: 1.63rem;
+  }
+}
+@container (max-width: 545px) {
+  #filesPage .sf-art {
+    flex-basis: 25cqi;
+    mask-image: linear-gradient(90deg, black 66%, transparent);
+  }
+  #filesPage .sf-label {
+    font-size: 10.5px;
+    letter-spacing: 0.045em;
+  }
+  #filesPage .sf-short {
+    display: inline;
+  }
+  #filesPage .sf-long,
+  #filesPage .sf-meta span + time::before {
+    display: none;
+  }
+  #filesPage .sf-meta span:not(.sf-mana) {
+    flex-basis: 100%;
+  }
+  #filesPage .sf-name,
+  #filesPage .empty .sf-name {
+    font-size: max(20px, 1.44rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #filesPage .sf-copy {
+    gap: 0.32rem;
+    padding-inline: 5px;
+  }
+  #filesPage .sf-row > .sf-action {
+    width: 49px;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 3px;
+  }
+  #filesPage .sf-row > .sf-more svg {
+    width: 21px;
+    height: 21px;
+  }
+  #filesPage .sf-go {
+    margin-right: 3px;
+    padding: 0.32rem;
+  }
+  #filesPage .sf-go span {
+    display: none;
+  }
+  #filesPage .sf-tools {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+  }
+  #filesPage .sf-tools .sf-action {
+    gap: 0.2rem;
+    padding-inline: 0.41rem;
+  }
+  #filesPage .sf-tools span {
+    flex: 0 0 100%;
+    padding: 0.4rem;
+    margin: 0;
+  }
+  #filesPage .sf-tools .sf-erase {
+    margin-left: auto;
+  }
+}
+@container (max-width: 390px) {
+  #filesPage .sf-mana svg {
+    display: none;
+  }
+}
+@container (max-width: 310px) {
+  #filesPage .sf-tools .sf-action:not(.sf-close) svg {
+    display: none;
+  }
+  #filesPage .sf-go {
+    display: none;
+  }
+  #filesPage button.sf-main:focus-visible .sf-name {
+    color: var(--gold);
+    text-decoration: underline;
+  }
+}
+@media (min-width: 520px) and (max-height: 490px) {
+  #filesPage {
+    --row-height: clamp(82px, 25dvh, 120px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #filesPage .sf-row[data-mode] {
+    flex-direction: column;
+  }
+  #filesPage [data-mode] .sf-main {
+    flex: 1;
+    min-height: 0;
+  }
+  #filesPage [data-mode] .sf-copy {
+    padding: 0.26rem 0.55rem;
+  }
+  #filesPage [data-mode] .sf-name {
+    white-space: nowrap;
+    font-size: 16px;
+  }
+  #filesPage [data-mode] .sf-art,
+  #filesPage [data-mode] .sf-meta,
+  #filesPage [data-mode='restart'] .sf-name {
+    display: none;
+  }
+  @container (max-width: 310px) {
+    #filesPage .sf-copy {
+      gap: 0.14rem;
+      padding-block: 0.32rem;
+    }
+    #filesPage .sf-name,
+    #filesPage .empty .sf-name {
+      font-size: 17px;
+    }
+    #filesPage .sf-label {
+      font-size: 10px;
+    }
+    #filesPage .sf-meta {
+      font-size: 11px;
+    }
+    #filesPage .sf-tools .sf-action {
+      font-size: 12px;
+    }
+  }
+}

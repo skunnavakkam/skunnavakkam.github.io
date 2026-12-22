@@ -1,0 +1,154 @@
+/* The seats and pupil controls are part of the room. Leave the whole
+   centre of the dome open for the light, including on a phone. */
+body.inSeat :is(#quest, #mini, #corner, #guide, #walking, #keyStrip, #toast, #mobile, #clock) {
+  display: none;
+}
+body.inSeat #prompt {
+  z-index: 6;
+  bottom: var(--bottom) !important;
+  padding: 0.61rem 1.45rem;
+  max-width: min(24rem, 44vw);
+  min-height: 2.94rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff4d9;
+  white-space: normal;
+  background: none;
+  text-shadow:
+    0 1px 4px #09132a,
+    0 0 6px #0a1019;
+}
+body.inSeat #prompt[hidden],
+body.inSeat.talking #prompt,
+body.talking #seagate,
+body:not(.inSeat) #seagate {
+  display: none;
+}
+body.inSeat #prompt svg,
+body.inSeat #prompt kbd {
+  flex: none;
+}
+#seagate {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  background: linear-gradient(to bottom, #050e20c9, #07101d68 9%, transparent 20% 82%, #050e20dc);
+  text-shadow:
+    0 2px 6px #06101f,
+    0 1px 2px #060e19;
+  font: 700 1rem/1.27 var(--sans);
+}
+#seagate .caption {
+  text-align: center;
+  padding: 0.1rem 0.34rem 0;
+  max-width: min(46rem, 96vw);
+}
+#seagate .caption strong {
+  color: #fff0cd;
+  font:
+    bold clamp(1.06rem, 2.6vmin, 1.43rem) / 1.192 Alegreya,
+    Georgia,
+    serif;
+  letter-spacing: 0.013em;
+  display: block;
+}
+#seagate .caption span {
+  color: #b0dfda;
+  font-size: 0.918rem;
+  display: block;
+  margin-top: 0.16rem;
+}
+#seagate footer {
+  display: flex;
+  width: 100%;
+  grid-row: 3;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.94rem;
+}
+#seagate footer button {
+  font: 800 0.916rem/1.2 var(--sans);
+  letter-spacing: 0.002em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.462rem;
+  color: #ebdfc5;
+  padding: 0.3rem 0.47rem;
+  min-height: 2.94rem;
+  max-width: 26vw;
+}
+#seagate footer button:last-child {
+  margin-left: auto;
+}
+#seagate footer button[hidden] {
+  visibility: hidden;
+}
+#seagate footer button:is(:hover, :focus-visible) {
+  color: #ffcf72;
+}
+body.touch #seagate kbd {
+  display: none;
+}
+@media (max-width: 560px) {
+  body.inSeat #prompt {
+    max-width: 90vw;
+    bottom: max(calc(env(safe-area-inset-bottom) + 4.38rem), 12vh) !important;
+  }
+  #seagate footer button {
+    max-width: 44vw;
+    min-height: 3.46rem;
+    font-size: 1.06rem;
+  }
+  #seagate .caption strong {
+    font-size: 1.291rem;
+  }
+  #seagate .caption span {
+    font-size: 0.981rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  body.inSeat #hud #prompt {
+    bottom: max(3px, env(safe-area-inset-bottom)) !important;
+    padding: 0.37rem 0.61rem;
+    min-height: 3.01rem;
+  }
+  #seagate {
+    padding-top: max(3px, env(safe-area-inset-top));
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  #seagate .caption {
+    max-width: 95vw;
+  }
+  #seagate .caption span {
+    margin-top: 0;
+  }
+  #seagate .caption strong {
+    font-size: 1.16rem;
+  }
+  #seagate .caption span,
+  #seagate footer button {
+    font-size: 1rem;
+  }
+}
+/* In a short landscape viewport the game reduces the root type
+   scale. Keep three real thumb targets even at that scale. */
+body.touch.inSeat #hud #prompt,
+body.touch #seagate footer button {
+  min-height: max(44px, 3.14rem);
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  #seagate footer button {
+    max-width: 24vw;
+  }
+  body.inSeat #hud #prompt {
+    max-width: 43vw;
+  }
+}

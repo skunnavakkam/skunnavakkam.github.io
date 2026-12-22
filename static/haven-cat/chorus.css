@@ -1,0 +1,283 @@
+/* The view stays on the animal and its four wooden treads. */
+body.with-band #hud {
+  visibility: hidden;
+}
+#backRow {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  touch-action: none;
+  overscroll-behavior: none;
+  pointer-events: auto;
+  background: linear-gradient(to bottom, #04141680, transparent max(22%, 105px), transparent 68%, #030f15ac);
+  color: var(--milk);
+  text-shadow: var(--text);
+  --foot: max(1.7dvh, 9px, env(safe-area-inset-bottom));
+  --cap: max(2.5dvh, 14px, env(safe-area-inset-top));
+}
+#backRow .br-heading {
+  position: absolute;
+  left: max(env(safe-area-inset-left), 3.2vw, 16px);
+  top: var(--cap);
+  max-width: calc(100% - 330px);
+  text-shadow:
+    0 1px 2px #000,
+    0 1px 12px #041419c9;
+  pointer-events: none;
+}
+#backRow .br-heading strong {
+  display: block;
+  font: italic 700 clamp(23px, min(3.3vw, 5.4dvh), 49px)/1.065 var(--serif);
+  letter-spacing: -0.008em;
+}
+#backRow .br-heading span {
+  display: block;
+  margin-top: 0.35em;
+  color: #ffdf91;
+  font-size: clamp(14px, 1.33vw, 21px);
+}
+#backRow .br-actions {
+  position: absolute;
+  top: var(--cap);
+  right: max(2.4vw, 14px, env(safe-area-inset-right));
+  display: flex;
+  gap: clamp(15px, 1.74vw, 30px);
+}
+#backRow .br-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(14px, 1.2vw, 20px);
+  min-height: 44px;
+  text-shadow: inherit;
+}
+#backRow .br-actions kbd {
+  line-height: 1.32;
+  padding: 4px 7px;
+  border: 1px solid #dfc280b0;
+  background: #0d2626b0;
+  border-radius: 7px;
+  color: #fff3c6;
+}
+#backRow .br-actions i {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font: normal 30px/1 var(--sans);
+  background: #142c2cbd;
+  border: 1px solid #edcf86c2;
+  border-radius: 50%;
+}
+#backRow canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  pointer-events: none;
+}
+#backRow .br-keys,
+#backRow .br-tools {
+  position: absolute;
+  bottom: var(--foot);
+  display: flex;
+  justify-content: center;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(5px, 1vw, 12px);
+  width: var(--span);
+}
+#backRow .br-keys button {
+  --a: #ffe5a9;
+  flex: 1;
+  background: linear-gradient(to bottom, #223d42, #0b252c 75%);
+  box-shadow:
+    0 4px 0 #070f13a1,
+    0 8px 18px #0412108a,
+    inset 0 0 0 3px #11252a,
+    inset 0 0 0 4px #ffeca924;
+  border: 1.6px solid var(--a);
+  border-radius: 10px 10px 20px 20px;
+  height: clamp(47px, 8.8dvh, 76px);
+  font-size: clamp(19px, 3.43dvh, 31px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.31em;
+  touch-action: none;
+  padding-bottom: 0.12em;
+}
+#backRow .br-keys button.down {
+  transform: translateY(3px);
+  background: var(--a);
+  box-shadow: inset 0 1px 9px #070f135b;
+  color: #132e33;
+}
+#backRow .br-keys button span {
+  font-size: 0.57em;
+}
+#backRow .br-tools {
+  gap: 0.34rem;
+  max-width: 94vw;
+  width: max-content;
+}
+#backRow .br-tools button,
+#backRow .br-rest button {
+  min-height: 44px;
+  padding: 0.56em 0.97em;
+  border-radius: 26px;
+  background: #123437f2;
+  color: #fff8e3;
+  border: 1px solid #eac6827d;
+  font-size: clamp(14px, 1.19vw, 18px);
+  font-weight: 900;
+}
+#backRow .br-tools button:last-child,
+#backRow .br-rest .br-return {
+  color: #252017;
+  background: linear-gradient(166deg, #ffe7a3, #dda056);
+  border-color: #fdeab7;
+}
+#backRow .br-tools button[disabled] {
+  opacity: 0.58;
+  cursor: default;
+}
+#backRow .br-tools small {
+  font-size: 0.82em;
+  opacity: 0.79;
+  margin-left: 0.55em;
+}
+#backRow.free .br-keys {
+  bottom: calc(var(--foot) + 58px);
+}
+#backRow .br-rest {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #06141af7, #071719ce 21%, #07171751 81%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  padding-bottom: max(var(--foot), 6dvh);
+}
+#backRow .br-rest strong {
+  font: italic 700 clamp(26px, 5.1dvh, 40px) / 1 var(--serif);
+}
+#backRow .br-rest div {
+  display: flex;
+  gap: 10px;
+}
+#backRow .br-rest .br-leave {
+  background: none;
+  border-color: transparent;
+  border-bottom-color: #e9c88891;
+  border-radius: 0;
+}
+#backRow:has(.br-rest:not([hidden])) :is(.br-tools, .br-keys, .br-actions) {
+  visibility: hidden;
+}
+body.touch #backRow .br-heading {
+  max-width: calc(100% - 147px);
+}
+body.touch #backRow .br-actions {
+  gap: 8px;
+}
+body.touch #backRow .br-actions kbd,
+body.touch #backRow .br-actions span,
+body.touch #backRow .br-tools small {
+  display: none;
+}
+body.touch #backRow .br-actions i {
+  display: grid;
+}
+@media (max-width: 700px), (max-height: 480px) {
+  #backRow .br-heading {
+    max-width: calc(100% - 191px);
+  }
+  #backRow .br-actions kbd,
+  #backRow .br-tools small {
+    display: none;
+  }
+  #backRow .br-tools button {
+    padding: 0.42em 0.8em;
+  }
+  #backRow .br-heading strong {
+    font-size: clamp(20px, 5.25vw, 28px);
+  }
+  #backRow .br-heading span {
+    font-size: 14px;
+    line-height: 1.14;
+    margin-top: 0.16em;
+  }
+}
+@media (max-height: 480px) and (min-width: 480px) {
+  #backRow .br-heading {
+    width: min(23vw, 200px);
+  }
+  #backRow .br-heading strong {
+    font-size: 21px;
+  }
+  #backRow .br-tools {
+    flex-direction: column;
+    right: max(7px, env(safe-area-inset-right));
+    width: min(18vw, 141px);
+    left: auto;
+    transform: none;
+    bottom: var(--foot);
+  }
+  #backRow .br-tools button {
+    padding: 0.34em 0.43em;
+    line-height: 1.14;
+    font-size: 13px;
+  }
+  #backRow .br-keys button {
+    height: 44px;
+    border-radius: 7px 7px 14px 14px;
+  }
+  #backRow.free .br-keys {
+    bottom: var(--foot);
+  }
+}
+@media (max-width: 410px) {
+  #backRow .br-tools button {
+    padding: 0.43em 0.7em;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 450px) {
+  #backRow .br-heading {
+    max-width: calc(100% - 144px);
+  }
+  #backRow .br-actions {
+    gap: 8px;
+  }
+  #backRow .br-actions span {
+    display: none;
+  }
+  #backRow .br-actions i {
+    display: grid;
+  }
+}
+#backRow .br-pause svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 355px) {
+  #backRow .br-rest button {
+    padding: 0.42em 0.65em;
+    font-size: 13px;
+  }
+}
+
+/* Keep the optional scene controls clear of the four count-in lamps. */
+body.touch.with-band:not(.talking) #devBar {
+  left: auto;
+  right: max(2.4vw, 14px, env(safe-area-inset-right));
+  top: calc(max(2.5dvh, 14px, env(safe-area-inset-top)) + 52px);
+}
