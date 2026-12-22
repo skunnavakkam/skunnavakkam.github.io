@@ -1,0 +1,101 @@
+#mini {
+  --dial: clamp(128px, 10.3rem, 178px);
+  position: absolute;
+  left: var(--left);
+  bottom: var(--bottom);
+  width: var(--dial);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 50% 50% 12% 12%;
+}
+#compass {
+  display: block;
+  width: var(--dial);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--brass);
+  box-shadow:
+    0 0 0 1.5px #08151e,
+    0 3px 10px #030f16a1;
+}
+#radar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #091d29;
+}
+#zone {
+  margin-top: 0.36rem;
+  font: 700 1.23rem/1.14 var(--serif);
+  color: var(--milk);
+  white-space: nowrap;
+  text-shadow:
+    0 1px 2px #071821,
+    0 1px 5px #071821,
+    0 0 9px #071821;
+}
+#mapButton {
+  position: absolute;
+  right: 1%;
+  top: calc(var(--dial) * 0.82);
+  font-size: 0;
+}
+#mapButton kbd {
+  font-size: 0.81rem;
+}
+#mini:is(:focus-visible, :hover) #zone {
+  color: var(--gold);
+}
+#mini:is(:focus-visible, :hover) #compass {
+  background: #ffe3a2;
+}
+body.touch #mini {
+  --dial: clamp(94px, 7.3rem, 124px);
+  top: calc(var(--top) + 3.88rem);
+  right: var(--right);
+  left: auto;
+  bottom: auto;
+}
+body.touch #mapButton {
+  display: none;
+}
+body.touch #zone {
+  font-size: 0.95rem;
+}
+@media (max-height: 650px) {
+  #mini {
+    --dial: 112px;
+  }
+}
+@media (max-width: 720px) {
+  body.touch #mini {
+    top: calc(var(--top) + 6.3rem);
+  }
+  body:not(.touch) #mini {
+    --dial: 100px;
+  }
+  body:not(.touch) #zone {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 440px) and (pointer: fine) {
+  /* Compact desktop windows retain the keyboard shortcuts below the dial. */
+  body:not(.touch) #mini {
+    bottom: calc(var(--bottom) + 4.8rem);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #mini,
+  body.touch #mini {
+    --dial: 84px;
+  }
+  body.touch #mini {
+    top: calc(var(--top) + 3.65rem);
+  }
+  body.touch #zone {
+    display: none;
+  }
+}

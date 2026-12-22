@@ -1,0 +1,58 @@
+// Only the meals already served cross over to the next work surface.
+import { dishes, readThread } from './supper-state.js';
+
+const service = [
+  [4, 0],
+  [0, 5],
+  [5, 0],
+  [7, 7],
+  [3, 3],
+  [3, 232],
+  [0, 6],
+  [45, 4],
+  [7, 3],
+  [0, 10],
+  [4, 5],
+  [9, 0],
+  [1, 19],
+  [2, 3],
+  [0, 3],
+  [45, 0],
+  [55, 10],
+  [177, 9],
+  [1, 11],
+  [0, 0],
+];
+const tables = [
+  ['Bayes kitchen', [-0.777, 0, 36.585, 3.14159]],
+  ['Aumann library', [1.823, 1.731, -1.7217, 1.7416]],
+  ['Rat Park daybed', [-12.3289, 0, 46.6244, 0.62, 'rat']],
+  ['Bayes kitchen', [-0.9169, 1.831, 38.0396, 0.62]],
+  ['Picnic table', [17.75, 0, 35.473, 0]],
+  ['Picnic table', [19.87, 0, 35.89, 3.14159]],
+  ['Bayes sunroom', [-5.274, 0, 35.565, 3.14159]],
+  ['Bayes House', [0.12, 0, 34.819, 3.14159]],
+  ['Bayes House', [4.794, 0, 33.482, 2.779, 'rat']],
+  ['Bayes kitchen', [1.087, 0, 36.283, 3.14159]],
+  ['Bayes House', [2.621, 0, 34.817, 3.14159]],
+  ['Bayes sunroom', [-5.274, 0, 35.565, 3.14159]],
+  ['Rat Park', [-10.892, 0, 39.216, 3.14159]],
+  ['Rat Park', [-18.0606, 0, 43.5532, 2.7916]],
+  ['Rat Park stage', [-23.2106, 0.3, 40.3659, -1.2216]],
+  ['Rat Park stage', [-20.9741, 0, 40.9726, -2.5216]],
+  ['Bayes kitchen', [-1.2246, 0, 37.2858, 0.35]],
+  ['Bayes sunroom', [-5.274, 0, 35.565, 3.14159]],
+  ['Bayes House', [0.12, 0, 34.819, 3.14159]],
+  ['Bayes House', [4.4354, 0.788, 33.0942, 2.7916]],
+  ['Bayes House', [0.12, 0, 34.819, 3.14159]],
+];
+export const scenes = tables.map(([place, [x, y, z, yaw, form = 'cat']], i) => ({
+  title: dishes[i][0],
+  place,
+  pose: [x, y, z, yaw, form],
+  phase: i < 5 || i === 20 ? 5 : i < 12 ? 0 : 1,
+  data: readThread({
+    begun: true,
+    meals: service.slice(0, i).map(([style, salt]) => ({ style, salt, grade: 3 })),
+  }),
+}));

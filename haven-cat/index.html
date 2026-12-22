@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172628">
+<meta name="description" content="Roam Lighthaven as a cat, slip through walls as a rat, and investigate two blackouts in a single-player 3D adventure set in Berkeley.">
+<meta property="og:title" content="Haven Cat">
+<meta property="og:description" content="Someone turned out the lights at Lighthaven. Explore the gardens, rooftops and hidden passages of Berkeley from a cat’s point of view.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sudarsh.com/haven-cat/assets/courtyard.jpg">
+<meta property="og:image:alt" content="An orange tabby in Lighthaven’s courtyard in Berkeley">
+<meta name="twitter:card" content="summary_large_image">
+<title>Haven Cat · A Lighthaven adventure</title>
+<link rel="preload" as="image" href="assets/t/terrace_d.jpg?v=d70c95297a" fetchpriority="high">
+<link rel="icon" href="assets/cat.png">
+<link rel="stylesheet" href="game.css?v=955d6d91b4">
+<link rel="stylesheet" href="opening.css?v=955d6d91b4">
+<link rel="stylesheet" href="minimap.css?v=955d6d91b4">
+<link rel="stylesheet" href="journal.css?v=955d6d91b4">
+<link rel="stylesheet" href="cantor.css?v=955d6d91b4">
+<link rel="stylesheet" href="save-picker.css?v=955d6d91b4">
+<link rel="stylesheet" href="chorus.css?v=955d6d91b4">
+<link rel="stylesheet" href="observatory.css?v=955d6d91b4">
+<link rel="stylesheet" href="dev.css?v=955d6d91b4">
+<link rel="stylesheet" href="events/games.css?v=955d6d91b4">
+<link rel="preload" as="font" type="font/woff2" href="assets/font/alegreya.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/font/nunito.woff2" crossorigin>
+<link rel="preload" as="fetch" href="assets/scene/animals.zip?v=2eec528104" crossorigin>
+<link rel="preload" as="fetch" href="assets/scene/rooms.zip?v=b92f8f3803" crossorigin>
+<link rel="preload" as="fetch" href="assets/scene/garden.zip?v=afad4449b4" crossorigin>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "./after-state.js": "./after-state.js?v=955d6d91b4",
+    "./after.js": "./after.js?v=955d6d91b4",
+    "./annex-art.js": "./annex-art.js?v=955d6d91b4",
+    "./annex-atlas.js": "./annex-atlas.js?v=955d6d91b4",
+    "./annex-below.js": "./annex-below.js?v=955d6d91b4",
+    "./annex-binding.js": "./annex-binding.js?v=955d6d91b4",
+    "./annex-bridge.js": "./annex-bridge.js?v=955d6d91b4",
+    "./annex-canal.js": "./annex-canal.js?v=955d6d91b4",
+    "./annex-chapel.js": "./annex-chapel.js?v=955d6d91b4",
+    "./annex-chart.js": "./annex-chart.js?v=955d6d91b4",
+    "./annex-cistern.js": "./annex-cistern.js?v=955d6d91b4",
+    "./annex-closeup.js": "./annex-closeup.js?v=955d6d91b4",
+    "./annex-cloud.js": "./annex-cloud.js?v=955d6d91b4",
+    "./annex-copy.js": "./annex-copy.js?v=955d6d91b4",
+    "./annex-crane.js": "./annex-crane.js?v=955d6d91b4",
+    "./annex-ferry.js": "./annex-ferry.js?v=955d6d91b4",
+    "./annex-floor.js": "./annex-floor.js?v=955d6d91b4",
+    "./annex-gallery.js": "./annex-gallery.js?v=955d6d91b4",
+    "./annex-head.js": "./annex-head.js?v=955d6d91b4",
+    "./annex-helpers.js": "./annex-helpers.js?v=955d6d91b4",
+    "./annex-indigo.js": "./annex-indigo.js?v=955d6d91b4",
+    "./annex-journal.js": "./annex-journal.js?v=955d6d91b4",
+    "./annex-kiln.js": "./annex-kiln.js?v=955d6d91b4",
+    "./annex-layout.js": "./annex-layout.js?v=955d6d91b4",
+    "./annex-library.js": "./annex-library.js?v=955d6d91b4",
+    "./annex-machines.js": "./annex-machines.js?v=955d6d91b4",
+    "./annex-negatives.js": "./annex-negatives.js?v=955d6d91b4",
+    "./annex-observe.js": "./annex-observe.js?v=955d6d91b4",
+    "./annex-opticalbench.js": "./annex-opticalbench.js?v=955d6d91b4",
+    "./annex-optics.js": "./annex-optics.js?v=955d6d91b4",
+    "./annex-plum.js": "./annex-plum.js?v=955d6d91b4",
+    "./annex-post.js": "./annex-post.js?v=955d6d91b4",
+    "./annex-press.js": "./annex-press.js?v=955d6d91b4",
+    "./annex-printlogic.js": "./annex-printlogic.js?v=955d6d91b4",
+    "./annex-pumps.js": "./annex-pumps.js?v=955d6d91b4",
+    "./annex-rain.js": "./annex-rain.js?v=955d6d91b4",
+    "./annex-rainlogic.js": "./annex-rainlogic.js?v=955d6d91b4",
+    "./annex-rainroof.js": "./annex-rainroof.js?v=955d6d91b4",
+    "./annex-refuge.js": "./annex-refuge.js?v=955d6d91b4",
+    "./annex-relay.js": "./annex-relay.js?v=955d6d91b4",
+    "./annex-reserve.js": "./annex-reserve.js?v=955d6d91b4",
+    "./annex-roll.js": "./annex-roll.js?v=955d6d91b4",
+    "./annex-rooms.js": "./annex-rooms.js?v=955d6d91b4",
+    "./annex-salt.js": "./annex-salt.js?v=955d6d91b4",
+    "./annex-sea.js": "./annex-sea.js?v=955d6d91b4",
+    "./annex-seeds.js": "./annex-seeds.js?v=955d6d91b4",
+    "./annex-space.js": "./annex-space.js?v=955d6d91b4",
+    "./annex-state.js": "./annex-state.js?v=955d6d91b4",
+    "./annex-town.js": "./annex-town.js?v=955d6d91b4",
+    "./annex-transport.js": "./annex-transport.js?v=955d6d91b4",
+    "./annex-upper.js": "./annex-upper.js?v=955d6d91b4",
+    "./annex-vault.js": "./annex-vault.js?v=955d6d91b4",
+    "./annex-water.js": "./annex-water.js?v=955d6d91b4",
+    "./annex-waterlogic.js": "./annex-waterlogic.js?v=955d6d91b4",
+    "./annex-weather.js": "./annex-weather.js?v=955d6d91b4",
+    "./annex-wind.js": "./annex-wind.js?v=955d6d91b4",
+    "./annex-works.js": "./annex-works.js?v=955d6d91b4",
+    "./annex.js": "./annex.js?v=955d6d91b4",
+    "./apple-post.js": "./apple-post.js?v=955d6d91b4",
+    "./assets.js": "./assets.js?v=955d6d91b4",
+    "./basin.js": "./basin.js?v=955d6d91b4",
+    "./batch.js": "./batch.js?v=955d6d91b4",
+    "./bell-wire.js": "./bell-wire.js?v=955d6d91b4",
+    "./bookmaking.js": "./bookmaking.js?v=955d6d91b4",
+    "./camera.js": "./camera.js?v=955d6d91b4",
+    "./campus-map.js": "./campus-map.js?v=955d6d91b4",
+    "./campus.js": "./campus.js?v=955d6d91b4",
+    "./cantor-lenses.js": "./cantor-lenses.js?v=955d6d91b4",
+    "./cantor-mirror.js": "./cantor-mirror.js?v=955d6d91b4",
+    "./cantor-paper.js": "./cantor-paper.js?v=955d6d91b4",
+    "./cantor-print.js": "./cantor-print.js?v=955d6d91b4",
+    "./carbon.js": "./carbon.js?v=955d6d91b4",
+    "./case-art.js": "./case-art.js?v=955d6d91b4",
+    "./casework.js": "./casework.js?v=955d6d91b4",
+    "./chapters.js": "./chapters.js?v=955d6d91b4",
+    "./chorus-after.js": "./chorus-after.js?v=955d6d91b4",
+    "./chorus-art.js": "./chorus-art.js?v=955d6d91b4",
+    "./chorus-audience.js": "./chorus-audience.js?v=955d6d91b4",
+    "./chorus-audio.js": "./chorus-audio.js?v=955d6d91b4",
+    "./chorus-band.js": "./chorus-band.js?v=955d6d91b4",
+    "./chorus-feet.js": "./chorus-feet.js?v=955d6d91b4",
+    "./chorus-instruments.js": "./chorus-instruments.js?v=955d6d91b4",
+    "./chorus-music.js": "./chorus-music.js?v=955d6d91b4",
+    "./chorus-places.js": "./chorus-places.js?v=955d6d91b4",
+    "./chorus-promises.js": "./chorus-promises.js?v=955d6d91b4",
+    "./chorus-props.js": "./chorus-props.js?v=955d6d91b4",
+    "./chorus-round.js": "./chorus-round.js?v=955d6d91b4",
+    "./chorus-rules.js": "./chorus-rules.js?v=955d6d91b4",
+    "./chorus-session.js": "./chorus-session.js?v=955d6d91b4",
+    "./chorus-state.js": "./chorus-state.js?v=955d6d91b4",
+    "./chorus-story.js": "./chorus-story.js?v=955d6d91b4",
+    "./chorus-strings.js": "./chorus-strings.js?v=955d6d91b4",
+    "./chorus-take.js": "./chorus-take.js?v=955d6d91b4",
+    "./chorus-theatre.js": "./chorus-theatre.js?v=955d6d91b4",
+    "./chorus-tokens.js": "./chorus-tokens.js?v=955d6d91b4",
+    "./chorus-wood.js": "./chorus-wood.js?v=955d6d91b4",
+    "./chorus.js": "./chorus.js?v=955d6d91b4",
+    "./colony.js": "./colony.js?v=955d6d91b4",
+    "./companions.js": "./companions.js?v=955d6d91b4",
+    "./contact.js": "./contact.js?v=955d6d91b4",
+    "./controls.js": "./controls.js?v=955d6d91b4",
+    "./counting.js": "./counting.js?v=955d6d91b4",
+    "./critter.js": "./critter.js?v=955d6d91b4",
+    "./cues.js": "./cues.js?v=955d6d91b4",
+    "./daylight.js": "./daylight.js?v=955d6d91b4",
+    "./details.js": "./details.js?v=955d6d91b4",
+    "./dev-annex.js": "./dev-annex.js?v=955d6d91b4",
+    "./dev-catalog.js": "./dev-catalog.js?v=955d6d91b4",
+    "./dev-challenges.js": "./dev-challenges.js?v=955d6d91b4",
+    "./dev-chorus.js": "./dev-chorus.js?v=955d6d91b4",
+    "./dev-fieldguide.js": "./dev-fieldguide.js?v=955d6d91b4",
+    "./dev-letters.js": "./dev-letters.js?v=955d6d91b4",
+    "./dev-observatory.js": "./dev-observatory.js?v=955d6d91b4",
+    "./dev-orchard.js": "./dev-orchard.js?v=955d6d91b4",
+    "./dev-paper.js": "./dev-paper.js?v=955d6d91b4",
+    "./dev-quiet.js": "./dev-quiet.js?v=955d6d91b4",
+    "./dev-records.js": "./dev-records.js?v=955d6d91b4",
+    "./dev-shore.js": "./dev-shore.js?v=955d6d91b4",
+    "./dev-steps.js": "./dev-steps.js?v=955d6d91b4",
+    "./dev-supper.js": "./dev-supper.js?v=955d6d91b4",
+    "./dev.js": "./dev.js?v=955d6d91b4",
+    "./east-bay.js": "./east-bay.js?v=955d6d91b4",
+    "./eaves.js": "./eaves.js?v=955d6d91b4",
+    "./engine.js": "./engine.js?v=955d6d91b4",
+    "./events/affordance.js": "./events/affordance.js?v=955d6d91b4",
+    "./events/bowling.js": "./events/bowling.js?v=955d6d91b4",
+    "./events/breaker.js": "./events/breaker.js?v=955d6d91b4",
+    "./events/climb.js": "./events/climb.js?v=955d6d91b4",
+    "./events/cups.js": "./events/cups.js?v=955d6d91b4",
+    "./events/echo.js": "./events/echo.js?v=955d6d91b4",
+    "./events/engrave.js": "./events/engrave.js?v=955d6d91b4",
+    "./events/games.js": "./events/games.js?v=955d6d91b4",
+    "./events/pantry.js": "./events/pantry.js?v=955d6d91b4",
+    "./events/piano-audio.js": "./events/piano-audio.js?v=955d6d91b4",
+    "./events/piano-scores.js": "./events/piano-scores.js?v=955d6d91b4",
+    "./events/rhythm.js": "./events/rhythm.js?v=955d6d91b4",
+    "./events/ribbon.js": "./events/ribbon.js?v=955d6d91b4",
+    "./events/songbook.js": "./events/songbook.js?v=955d6d91b4",
+    "./events/songs.js": "./events/songs.js?v=955d6d91b4",
+    "./events/stage.js": "./events/stage.js?v=955d6d91b4",
+    "./experiments.js": "./experiments.js?v=955d6d91b4",
+    "./facades.js": "./facades.js?v=955d6d91b4",
+    "./field-view.js": "./field-view.js?v=955d6d91b4",
+    "./fieldguide-beds.js": "./fieldguide-beds.js?v=955d6d91b4",
+    "./fieldguide-book.js": "./fieldguide-book.js?v=955d6d91b4",
+    "./fieldguide-creep.js": "./fieldguide-creep.js?v=955d6d91b4",
+    "./fieldguide-crossing.js": "./fieldguide-crossing.js?v=955d6d91b4",
+    "./fieldguide-cuttings.js": "./fieldguide-cuttings.js?v=955d6d91b4",
+    "./fieldguide-dawns.js": "./fieldguide-dawns.js?v=955d6d91b4",
+    "./fieldguide-flight.js": "./fieldguide-flight.js?v=955d6d91b4",
+    "./fieldguide-habitat.js": "./fieldguide-habitat.js?v=955d6d91b4",
+    "./fieldguide-herbs.js": "./fieldguide-herbs.js?v=955d6d91b4",
+    "./fieldguide-instinct.js": "./fieldguide-instinct.js?v=955d6d91b4",
+    "./fieldguide-residents.js": "./fieldguide-residents.js?v=955d6d91b4",
+    "./fieldguide-seasonal.js": "./fieldguide-seasonal.js?v=955d6d91b4",
+    "./fieldguide-seasons.js": "./fieldguide-seasons.js?v=955d6d91b4",
+    "./fieldguide-signature.js": "./fieldguide-signature.js?v=955d6d91b4",
+    "./fieldguide-staging.js": "./fieldguide-staging.js?v=955d6d91b4",
+    "./fieldguide-state.js": "./fieldguide-state.js?v=955d6d91b4",
+    "./fieldguide-studio.js": "./fieldguide-studio.js?v=955d6d91b4",
+    "./fieldguide-view.js": "./fieldguide-view.js?v=955d6d91b4",
+    "./fieldguide-voices.js": "./fieldguide-voices.js?v=955d6d91b4",
+    "./fieldguide-wild.js": "./fieldguide-wild.js?v=955d6d91b4",
+    "./fieldguide.js": "./fieldguide.js?v=955d6d91b4",
+    "./footing.js": "./footing.js?v=955d6d91b4",
+    "./fountain.js": "./fountain.js?v=955d6d91b4",
+    "./game.js": "./game.js?v=955d6d91b4",
+    "./garden.js": "./garden.js?v=955d6d91b4",
+    "./garret.js": "./garret.js?v=955d6d91b4",
+    "./graphics-recovery.js": "./graphics-recovery.js?v=955d6d91b4",
+    "./high-kite.js": "./high-kite.js?v=955d6d91b4",
+    "./house-keys.js": "./house-keys.js?v=955d6d91b4",
+    "./house-mouse.js": "./house-mouse.js?v=955d6d91b4",
+    "./hud.js": "./hud.js?v=955d6d91b4",
+    "./inn-beacon.js": "./inn-beacon.js?v=955d6d91b4",
+    "./inn-book.js": "./inn-book.js?v=955d6d91b4",
+    "./inn-pip.js": "./inn-pip.js?v=955d6d91b4",
+    "./inn-plan.js": "./inn-plan.js?v=955d6d91b4",
+    "./inn-prints.js": "./inn-prints.js?v=955d6d91b4",
+    "./inn-rail.js": "./inn-rail.js?v=955d6d91b4",
+    "./inn-rooms.js": "./inn-rooms.js?v=955d6d91b4",
+    "./inn-stay.js": "./inn-stay.js?v=955d6d91b4",
+    "./inn-storey.js": "./inn-storey.js?v=955d6d91b4",
+    "./inn-supper.js": "./inn-supper.js?v=955d6d91b4",
+    "./instruments.js": "./instruments.js?v=955d6d91b4",
+    "./intervals.js": "./intervals.js?v=955d6d91b4",
+    "./investigation.js": "./investigation.js?v=955d6d91b4",
+    "./key-cuts.js": "./key-cuts.js?v=955d6d91b4",
+    "./koi.js": "./koi.js?v=955d6d91b4",
+    "./lantern-plates.js": "./lantern-plates.js?v=955d6d91b4",
+    "./lantern.js": "./lantern.js?v=955d6d91b4",
+    "./lanterns.js": "./lanterns.js?v=955d6d91b4",
+    "./leaves.js": "./leaves.js?v=955d6d91b4",
+    "./letter-stand.js": "./letter-stand.js?v=955d6d91b4",
+    "./letters-art.js": "./letters-art.js?v=955d6d91b4",
+    "./letters-guests.js": "./letters-guests.js?v=955d6d91b4",
+    "./letters-harbor.js": "./letters-harbor.js?v=955d6d91b4",
+    "./letters-history.js": "./letters-history.js?v=955d6d91b4",
+    "./letters-home.js": "./letters-home.js?v=955d6d91b4",
+    "./letters-morning.js": "./letters-morning.js?v=955d6d91b4",
+    "./letters-office.js": "./letters-office.js?v=955d6d91b4",
+    "./letters-places.js": "./letters-places.js?v=955d6d91b4",
+    "./letters-price.js": "./letters-price.js?v=955d6d91b4",
+    "./letters-rain.js": "./letters-rain.js?v=955d6d91b4",
+    "./letters-state.js": "./letters-state.js?v=955d6d91b4",
+    "./letters.js": "./letters.js?v=955d6d91b4",
+    "./linen.js": "./linen.js?v=955d6d91b4",
+    "./loading.js": "./loading.js?v=955d6d91b4",
+    "./loft-school.js": "./loft-school.js?v=955d6d91b4",
+    "./lullaby.js": "./lullaby.js?v=955d6d91b4",
+    "./magic.js": "./magic.js?v=955d6d91b4",
+    "./mana.js": "./mana.js?v=955d6d91b4",
+    "./media-revisions.js": "./media-revisions.js?v=955d6d91b4",
+    "./minimap.js": "./minimap.js?v=955d6d91b4",
+    "./mouse-craft.js": "./mouse-craft.js?v=955d6d91b4",
+    "./mouse-landing.js": "./mouse-landing.js?v=955d6d91b4",
+    "./mouse-lath.js": "./mouse-lath.js?v=955d6d91b4",
+    "./mouse-line.js": "./mouse-line.js?v=955d6d91b4",
+    "./mouse-nook.js": "./mouse-nook.js?v=955d6d91b4",
+    "./mouse-path.js": "./mouse-path.js?v=955d6d91b4",
+    "./mouse-rail.js": "./mouse-rail.js?v=955d6d91b4",
+    "./mouse-room.js": "./mouse-room.js?v=955d6d91b4",
+    "./mouse.js": "./mouse.js?v=955d6d91b4",
+    "./neighbours.js": "./neighbours.js?v=955d6d91b4",
+    "./notebook.js": "./notebook.js?v=955d6d91b4",
+    "./observatory-after.js": "./observatory-after.js?v=955d6d91b4",
+    "./observatory-animals.js": "./observatory-animals.js?v=955d6d91b4",
+    "./observatory-art.js": "./observatory-art.js?v=955d6d91b4",
+    "./observatory-book.js": "./observatory-book.js?v=955d6d91b4",
+    "./observatory-closing.js": "./observatory-closing.js?v=955d6d91b4",
+    "./observatory-floor.js": "./observatory-floor.js?v=955d6d91b4",
+    "./observatory-guests.js": "./observatory-guests.js?v=955d6d91b4",
+    "./observatory-hill.js": "./observatory-hill.js?v=955d6d91b4",
+    "./observatory-house.js": "./observatory-house.js?v=955d6d91b4",
+    "./observatory-instruments.js": "./observatory-instruments.js?v=955d6d91b4",
+    "./observatory-keys.js": "./observatory-keys.js?v=955d6d91b4",
+    "./observatory-machines.js": "./observatory-machines.js?v=955d6d91b4",
+    "./observatory-mechanics.js": "./observatory-mechanics.js?v=955d6d91b4",
+    "./observatory-morning.js": "./observatory-morning.js?v=955d6d91b4",
+    "./observatory-motion.js": "./observatory-motion.js?v=955d6d91b4",
+    "./observatory-north.js": "./observatory-north.js?v=955d6d91b4",
+    "./observatory-notes.js": "./observatory-notes.js?v=955d6d91b4",
+    "./observatory-plan.js": "./observatory-plan.js?v=955d6d91b4",
+    "./observatory-pupil.js": "./observatory-pupil.js?v=955d6d91b4",
+    "./observatory-rail.js": "./observatory-rail.js?v=955d6d91b4",
+    "./observatory-score.js": "./observatory-score.js?v=955d6d91b4",
+    "./observatory-show.js": "./observatory-show.js?v=955d6d91b4",
+    "./observatory-sky.js": "./observatory-sky.js?v=955d6d91b4",
+    "./observatory-state.js": "./observatory-state.js?v=955d6d91b4",
+    "./observatory-story.js": "./observatory-story.js?v=955d6d91b4",
+    "./observatory-ticket.js": "./observatory-ticket.js?v=955d6d91b4",
+    "./observatory-witness.js": "./observatory-witness.js?v=955d6d91b4",
+    "./observatory.js": "./observatory.js?v=955d6d91b4",
+    "./opening.js": "./opening.js?v=955d6d91b4",
+    "./optics.js": "./optics.js?v=955d6d91b4",
+    "./orchard-blossom.js": "./orchard-blossom.js?v=955d6d91b4",
+    "./orchard-boughs.js": "./orchard-boughs.js?v=955d6d91b4",
+    "./orchard-buildings.js": "./orchard-buildings.js?v=955d6d91b4",
+    "./orchard-care.js": "./orchard-care.js?v=955d6d91b4",
+    "./orchard-company.js": "./orchard-company.js?v=955d6d91b4",
+    "./orchard-craft.js": "./orchard-craft.js?v=955d6d91b4",
+    "./orchard-cutting.js": "./orchard-cutting.js?v=955d6d91b4",
+    "./orchard-dry.js": "./orchard-dry.js?v=955d6d91b4",
+    "./orchard-fall.js": "./orchard-fall.js?v=955d6d91b4",
+    "./orchard-flight.js": "./orchard-flight.js?v=955d6d91b4",
+    "./orchard-frost.js": "./orchard-frost.js?v=955d6d91b4",
+    "./orchard-hills.js": "./orchard-hills.js?v=955d6d91b4",
+    "./orchard-journey.js": "./orchard-journey.js?v=955d6d91b4",
+    "./orchard-land.js": "./orchard-land.js?v=955d6d91b4",
+    "./orchard-legacy.js": "./orchard-legacy.js?v=955d6d91b4",
+    "./orchard-map.js": "./orchard-map.js?v=955d6d91b4",
+    "./orchard-neighbours.js": "./orchard-neighbours.js?v=955d6d91b4",
+    "./orchard-pass.js": "./orchard-pass.js?v=955d6d91b4",
+    "./orchard-pond.js": "./orchard-pond.js?v=955d6d91b4",
+    "./orchard-props.js": "./orchard-props.js?v=955d6d91b4",
+    "./orchard-space.js": "./orchard-space.js?v=955d6d91b4",
+    "./orchard-state.js": "./orchard-state.js?v=955d6d91b4",
+    "./orchard-weather.js": "./orchard-weather.js?v=955d6d91b4",
+    "./orchard-year.js": "./orchard-year.js?v=955d6d91b4",
+    "./orchard.js": "./orchard.js?v=955d6d91b4",
+    "./paper-air.js": "./paper-air.js?v=955d6d91b4",
+    "./paper-bay.js": "./paper-bay.js?v=955d6d91b4",
+    "./paper-book.js": "./paper-book.js?v=955d6d91b4",
+    "./paper-button.js": "./paper-button.js?v=955d6d91b4",
+    "./paper-cab.js": "./paper-cab.js?v=955d6d91b4",
+    "./paper-campus.js": "./paper-campus.js?v=955d6d91b4",
+    "./paper-car.js": "./paper-car.js?v=955d6d91b4",
+    "./paper-cut.js": "./paper-cut.js?v=955d6d91b4",
+    "./paper-drive.js": "./paper-drive.js?v=955d6d91b4",
+    "./paper-drivebelt.js": "./paper-drivebelt.js?v=955d6d91b4",
+    "./paper-drum.js": "./paper-drum.js?v=955d6d91b4",
+    "./paper-fair.js": "./paper-fair.js?v=955d6d91b4",
+    "./paper-fares.js": "./paper-fares.js?v=955d6d91b4",
+    "./paper-finale.js": "./paper-finale.js?v=955d6d91b4",
+    "./paper-floor.js": "./paper-floor.js?v=955d6d91b4",
+    "./paper-foundry.js": "./paper-foundry.js?v=955d6d91b4",
+    "./paper-garden.js": "./paper-garden.js?v=955d6d91b4",
+    "./paper-gate.js": "./paper-gate.js?v=955d6d91b4",
+    "./paper-hills.js": "./paper-hills.js?v=955d6d91b4",
+    "./paper-lifts.js": "./paper-lifts.js?v=955d6d91b4",
+    "./paper-people.js": "./paper-people.js?v=955d6d91b4",
+    "./paper-pictures.js": "./paper-pictures.js?v=955d6d91b4",
+    "./paper-plan.js": "./paper-plan.js?v=955d6d91b4",
+    "./paper-pony.js": "./paper-pony.js?v=955d6d91b4",
+    "./paper-program.js": "./paper-program.js?v=955d6d91b4",
+    "./paper-rail.js": "./paper-rail.js?v=955d6d91b4",
+    "./paper-rope.js": "./paper-rope.js?v=955d6d91b4",
+    "./paper-run.js": "./paper-run.js?v=955d6d91b4",
+    "./paper-sky.js": "./paper-sky.js?v=955d6d91b4",
+    "./paper-sound.js": "./paper-sound.js?v=955d6d91b4",
+    "./paper-souvenirs.js": "./paper-souvenirs.js?v=955d6d91b4",
+    "./paper-spring.js": "./paper-spring.js?v=955d6d91b4",
+    "./paper-state.js": "./paper-state.js?v=955d6d91b4",
+    "./paper-story.js": "./paper-story.js?v=955d6d91b4",
+    "./paper-tickets.js": "./paper-tickets.js?v=955d6d91b4",
+    "./paper-town.js": "./paper-town.js?v=955d6d91b4",
+    "./paper-weather.js": "./paper-weather.js?v=955d6d91b4",
+    "./paper-wing.js": "./paper-wing.js?v=955d6d91b4",
+    "./paper-works.js": "./paper-works.js?v=955d6d91b4",
+    "./paper.js": "./paper.js?v=955d6d91b4",
+    "./parallax.js": "./parallax.js?v=955d6d91b4",
+    "./paths.js": "./paths.js?v=955d6d91b4",
+    "./pearl.js": "./pearl.js?v=955d6d91b4",
+    "./play-mode.js": "./play-mode.js?v=955d6d91b4",
+    "./player.js": "./player.js?v=955d6d91b4",
+    "./post-balance.js": "./post-balance.js?v=955d6d91b4",
+    "./post-enamel.js": "./post-enamel.js?v=955d6d91b4",
+    "./post-road.js": "./post-road.js?v=955d6d91b4",
+    "./post-weigh.js": "./post-weigh.js?v=955d6d91b4",
+    "./power.js": "./power.js?v=955d6d91b4",
+    "./print-tray.js": "./print-tray.js?v=955d6d91b4",
+    "./quiet-art.js": "./quiet-art.js?v=955d6d91b4",
+    "./quiet-desk.js": "./quiet-desk.js?v=955d6d91b4",
+    "./quiet-field.js": "./quiet-field.js?v=955d6d91b4",
+    "./quiet-final.js": "./quiet-final.js?v=955d6d91b4",
+    "./quiet-first.js": "./quiet-first.js?v=955d6d91b4",
+    "./quiet-jury.js": "./quiet-jury.js?v=955d6d91b4",
+    "./quiet-kit.js": "./quiet-kit.js?v=955d6d91b4",
+    "./quiet-route.js": "./quiet-route.js?v=955d6d91b4",
+    "./quiet-rules.js": "./quiet-rules.js?v=955d6d91b4",
+    "./quiet-signs.js": "./quiet-signs.js?v=955d6d91b4",
+    "./quiet-state.js": "./quiet-state.js?v=955d6d91b4",
+    "./quiet-story.js": "./quiet-story.js?v=955d6d91b4",
+    "./quiet-street.js": "./quiet-street.js?v=955d6d91b4",
+    "./quiet.js": "./quiet.js?v=955d6d91b4",
+    "./rain-gauge.js": "./rain-gauge.js?v=955d6d91b4",
+    "./recordings.js": "./recordings.js?v=955d6d91b4",
+    "./ripples.js": "./ripples.js?v=955d6d91b4",
+    "./roof-lines.js": "./roof-lines.js?v=955d6d91b4",
+    "./roof-work.js": "./roof-work.js?v=955d6d91b4",
+    "./rooms.js": "./rooms.js?v=955d6d91b4",
+    "./runners.js": "./runners.js?v=955d6d91b4",
+    "./save-picker.js": "./save-picker.js?v=955d6d91b4",
+    "./saves.js": "./saves.js?v=955d6d91b4",
+    "./scenery-contact.js": "./scenery-contact.js?v=955d6d91b4",
+    "./shadows.js": "./shadows.js?v=955d6d91b4",
+    "./shapes.js": "./shapes.js?v=955d6d91b4",
+    "./shore-airmail.js": "./shore-airmail.js?v=955d6d91b4",
+    "./shore-angles.js": "./shore-angles.js?v=955d6d91b4",
+    "./shore-aperture.js": "./shore-aperture.js?v=955d6d91b4",
+    "./shore-ark.js": "./shore-ark.js?v=955d6d91b4",
+    "./shore-art.js": "./shore-art.js?v=955d6d91b4",
+    "./shore-atlas.js": "./shore-atlas.js?v=955d6d91b4",
+    "./shore-balloon.js": "./shore-balloon.js?v=955d6d91b4",
+    "./shore-baths.js": "./shore-baths.js?v=955d6d91b4",
+    "./shore-bay.js": "./shore-bay.js?v=955d6d91b4",
+    "./shore-beacon.js": "./shore-beacon.js?v=955d6d91b4",
+    "./shore-bell.js": "./shore-bell.js?v=955d6d91b4",
+    "./shore-birdwatch.js": "./shore-birdwatch.js?v=955d6d91b4",
+    "./shore-breakfast.js": "./shore-breakfast.js?v=955d6d91b4",
+    "./shore-builders.js": "./shore-builders.js?v=955d6d91b4",
+    "./shore-channel.js": "./shore-channel.js?v=955d6d91b4",
+    "./shore-chart.js": "./shore-chart.js?v=955d6d91b4",
+    "./shore-cinema.js": "./shore-cinema.js?v=955d6d91b4",
+    "./shore-coast.js": "./shore-coast.js?v=955d6d91b4",
+    "./shore-company.js": "./shore-company.js?v=955d6d91b4",
+    "./shore-currents.js": "./shore-currents.js?v=955d6d91b4",
+    "./shore-daybook.js": "./shore-daybook.js?v=955d6d91b4",
+    "./shore-dock.js": "./shore-dock.js?v=955d6d91b4",
+    "./shore-dunes.js": "./shore-dunes.js?v=955d6d91b4",
+    "./shore-exposure.js": "./shore-exposure.js?v=955d6d91b4",
+    "./shore-ferry.js": "./shore-ferry.js?v=955d6d91b4",
+    "./shore-film.js": "./shore-film.js?v=955d6d91b4",
+    "./shore-frame.js": "./shore-frame.js?v=955d6d91b4",
+    "./shore-governor.js": "./shore-governor.js?v=955d6d91b4",
+    "./shore-grist.js": "./shore-grist.js?v=955d6d91b4",
+    "./shore-gull.js": "./shore-gull.js?v=955d6d91b4",
+    "./shore-harbor.js": "./shore-harbor.js?v=955d6d91b4",
+    "./shore-headlands.js": "./shore-headlands.js?v=955d6d91b4",
+    "./shore-helm.js": "./shore-helm.js?v=955d6d91b4",
+    "./shore-hills.js": "./shore-hills.js?v=955d6d91b4",
+    "./shore-iris.js": "./shore-iris.js?v=955d6d91b4",
+    "./shore-joinery.js": "./shore-joinery.js?v=955d6d91b4",
+    "./shore-kite.js": "./shore-kite.js?v=955d6d91b4",
+    "./shore-lantern.js": "./shore-lantern.js?v=955d6d91b4",
+    "./shore-lemon.js": "./shore-lemon.js?v=955d6d91b4",
+    "./shore-letterbox.js": "./shore-letterbox.js?v=955d6d91b4",
+    "./shore-lift.js": "./shore-lift.js?v=955d6d91b4",
+    "./shore-locks.js": "./shore-locks.js?v=955d6d91b4",
+    "./shore-mill-art.js": "./shore-mill-art.js?v=955d6d91b4",
+    "./shore-mill.js": "./shore-mill.js?v=955d6d91b4",
+    "./shore-millrace.js": "./shore-millrace.js?v=955d6d91b4",
+    "./shore-minnow.js": "./shore-minnow.js?v=955d6d91b4",
+    "./shore-negatives.js": "./shore-negatives.js?v=955d6d91b4",
+    "./shore-obscura.js": "./shore-obscura.js?v=955d6d91b4",
+    "./shore-outing.js": "./shore-outing.js?v=955d6d91b4",
+    "./shore-paper.js": "./shore-paper.js?v=955d6d91b4",
+    "./shore-picnic.js": "./shore-picnic.js?v=955d6d91b4",
+    "./shore-plate-room.js": "./shore-plate-room.js?v=955d6d91b4",
+    "./shore-plovers.js": "./shore-plovers.js?v=955d6d91b4",
+    "./shore-post.js": "./shore-post.js?v=955d6d91b4",
+    "./shore-postcards.js": "./shore-postcards.js?v=955d6d91b4",
+    "./shore-poster.js": "./shore-poster.js?v=955d6d91b4",
+    "./shore-print.js": "./shore-print.js?v=955d6d91b4",
+    "./shore-proof.js": "./shore-proof.js?v=955d6d91b4",
+    "./shore-red.js": "./shore-red.js?v=955d6d91b4",
+    "./shore-reeds.js": "./shore-reeds.js?v=955d6d91b4",
+    "./shore-reef.js": "./shore-reef.js?v=955d6d91b4",
+    "./shore-reel.js": "./shore-reel.js?v=955d6d91b4",
+    "./shore-rooms.js": "./shore-rooms.js?v=955d6d91b4",
+    "./shore-route.js": "./shore-route.js?v=955d6d91b4",
+    "./shore-sail.js": "./shore-sail.js?v=955d6d91b4",
+    "./shore-sand.js": "./shore-sand.js?v=955d6d91b4",
+    "./shore-saturday-night.js": "./shore-saturday-night.js?v=955d6d91b4",
+    "./shore-saturday.js": "./shore-saturday.js?v=955d6d91b4",
+    "./shore-shells.js": "./shore-shells.js?v=955d6d91b4",
+    "./shore-shutter.js": "./shore-shutter.js?v=955d6d91b4",
+    "./shore-sitters.js": "./shore-sitters.js?v=955d6d91b4",
+    "./shore-sketch.js": "./shore-sketch.js?v=955d6d91b4",
+    "./shore-state.js": "./shore-state.js?v=955d6d91b4",
+    "./shore-strip.js": "./shore-strip.js?v=955d6d91b4",
+    "./shore-studio.js": "./shore-studio.js?v=955d6d91b4",
+    "./shore-sunday.js": "./shore-sunday.js?v=955d6d91b4",
+    "./shore-surf.js": "./shore-surf.js?v=955d6d91b4",
+    "./shore-terrace.js": "./shore-terrace.js?v=955d6d91b4",
+    "./shore-theatre.js": "./shore-theatre.js?v=955d6d91b4",
+    "./shore-ticket.js": "./shore-ticket.js?v=955d6d91b4",
+    "./shore-tide-book.js": "./shore-tide-book.js?v=955d6d91b4",
+    "./shore-tuck.js": "./shore-tuck.js?v=955d6d91b4",
+    "./shore-views.js": "./shore-views.js?v=955d6d91b4",
+    "./shore-walk.js": "./shore-walk.js?v=955d6d91b4",
+    "./shore-watch.js": "./shore-watch.js?v=955d6d91b4",
+    "./shore-westbound.js": "./shore-westbound.js?v=955d6d91b4",
+    "./shore-world.js": "./shore-world.js?v=955d6d91b4",
+    "./shore.js": "./shore.js?v=955d6d91b4",
+    "./sills.js": "./sills.js?v=955d6d91b4",
+    "./skirting.js": "./skirting.js?v=955d6d91b4",
+    "./society-art.js": "./society-art.js?v=955d6d91b4",
+    "./sound.js": "./sound.js?v=955d6d91b4",
+    "./sounding.js": "./sounding.js?v=955d6d91b4",
+    "./startup.js": "./startup.js?v=955d6d91b4",
+    "./steps-address.js": "./steps-address.js?v=955d6d91b4",
+    "./steps-arrivals.js": "./steps-arrivals.js?v=955d6d91b4",
+    "./steps-bay.js": "./steps-bay.js?v=955d6d91b4",
+    "./steps-chart.js": "./steps-chart.js?v=955d6d91b4",
+    "./steps-choice.js": "./steps-choice.js?v=955d6d91b4",
+    "./steps-crew.js": "./steps-crew.js?v=955d6d91b4",
+    "./steps-docket.js": "./steps-docket.js?v=955d6d91b4",
+    "./steps-duties.js": "./steps-duties.js?v=955d6d91b4",
+    "./steps-garden.js": "./steps-garden.js?v=955d6d91b4",
+    "./steps-hill.js": "./steps-hill.js?v=955d6d91b4",
+    "./steps-houses.js": "./steps-houses.js?v=955d6d91b4",
+    "./steps-kit.js": "./steps-kit.js?v=955d6d91b4",
+    "./steps-last.js": "./steps-last.js?v=955d6d91b4",
+    "./steps-map.js": "./steps-map.js?v=955d6d91b4",
+    "./steps-march.js": "./steps-march.js?v=955d6d91b4",
+    "./steps-parties.js": "./steps-parties.js?v=955d6d91b4",
+    "./steps-paths.js": "./steps-paths.js?v=955d6d91b4",
+    "./steps-rain.js": "./steps-rain.js?v=955d6d91b4",
+    "./steps-rigging.js": "./steps-rigging.js?v=955d6d91b4",
+    "./steps-rooms.js": "./steps-rooms.js?v=955d6d91b4",
+    "./steps-state.js": "./steps-state.js?v=955d6d91b4",
+    "./steps-stone.js": "./steps-stone.js?v=955d6d91b4",
+    "./steps-stop.js": "./steps-stop.js?v=955d6d91b4",
+    "./steps-under.js": "./steps-under.js?v=955d6d91b4",
+    "./steps-visits.js": "./steps-visits.js?v=955d6d91b4",
+    "./steps-waterlight.js": "./steps-waterlight.js?v=955d6d91b4",
+    "./steps.js": "./steps.js?v=955d6d91b4",
+    "./stereoscope.js": "./stereoscope.js?v=955d6d91b4",
+    "./story.js": "./story.js?v=955d6d91b4",
+    "./street-bakery.js": "./street-bakery.js?v=955d6d91b4",
+    "./street-blooms.js": "./street-blooms.js?v=955d6d91b4",
+    "./street-books.js": "./street-books.js?v=955d6d91b4",
+    "./street-canopy.js": "./street-canopy.js?v=955d6d91b4",
+    "./street-chart.js": "./street-chart.js?v=955d6d91b4",
+    "./street-craft.js": "./street-craft.js?v=955d6d91b4",
+    "./street-escape.js": "./street-escape.js?v=955d6d91b4",
+    "./street-eyes.js": "./street-eyes.js?v=955d6d91b4",
+    "./street-fair.js": "./street-fair.js?v=955d6d91b4",
+    "./street-flat.js": "./street-flat.js?v=955d6d91b4",
+    "./street-glass.js": "./street-glass.js?v=955d6d91b4",
+    "./street-houses.js": "./street-houses.js?v=955d6d91b4",
+    "./street-lift.js": "./street-lift.js?v=955d6d91b4",
+    "./street-market.js": "./street-market.js?v=955d6d91b4",
+    "./street-motor.js": "./street-motor.js?v=955d6d91b4",
+    "./street-parcels.js": "./street-parcels.js?v=955d6d91b4",
+    "./street-plan.js": "./street-plan.js?v=955d6d91b4",
+    "./street-post.js": "./street-post.js?v=955d6d91b4",
+    "./street-roofs.js": "./street-roofs.js?v=955d6d91b4",
+    "./street-sash.js": "./street-sash.js?v=955d6d91b4",
+    "./street-shade.js": "./street-shade.js?v=955d6d91b4",
+    "./street-ticker.js": "./street-ticker.js?v=955d6d91b4",
+    "./street-tower.js": "./street-tower.js?v=955d6d91b4",
+    "./sun-blind.js": "./sun-blind.js?v=955d6d91b4",
+    "./supper-board.js": "./supper-board.js?v=955d6d91b4",
+    "./supper-breakfast.js": "./supper-breakfast.js?v=955d6d91b4",
+    "./supper-chair.js": "./supper-chair.js?v=955d6d91b4",
+    "./supper-china.js": "./supper-china.js?v=955d6d91b4",
+    "./supper-cup.js": "./supper-cup.js?v=955d6d91b4",
+    "./supper-feast-ware.js": "./supper-feast-ware.js?v=955d6d91b4",
+    "./supper-feast.js": "./supper-feast.js?v=955d6d91b4",
+    "./supper-fire.js": "./supper-fire.js?v=955d6d91b4",
+    "./supper-kitchen.js": "./supper-kitchen.js?v=955d6d91b4",
+    "./supper-places.js": "./supper-places.js?v=955d6d91b4",
+    "./supper-proof.js": "./supper-proof.js?v=955d6d91b4",
+    "./supper-rinds.js": "./supper-rinds.js?v=955d6d91b4",
+    "./supper-state.js": "./supper-state.js?v=955d6d91b4",
+    "./supper-table.js": "./supper-table.js?v=955d6d91b4",
+    "./supper-tools.js": "./supper-tools.js?v=955d6d91b4",
+    "./supper-ware.js": "./supper-ware.js?v=955d6d91b4",
+    "./supper.js": "./supper.js?v=955d6d91b4",
+    "./tail.js": "./tail.js?v=955d6d91b4",
+    "./talking-case.js": "./talking-case.js?v=955d6d91b4",
+    "./temporary.js": "./temporary.js?v=955d6d91b4",
+    "./title-scene.js": "./title-scene.js?v=955d6d91b4",
+    "./traces.js": "./traces.js?v=955d6d91b4",
+    "./upper-plan.js": "./upper-plan.js?v=955d6d91b4",
+    "./wagers.js": "./wagers.js?v=955d6d91b4",
+    "./weather-house.js": "./weather-house.js?v=955d6d91b4",
+    "./windlass.js": "./windlass.js?v=955d6d91b4",
+    "./windows-address.js": "./windows-address.js?v=955d6d91b4",
+    "./windows-arithmetic.js": "./windows-arithmetic.js?v=955d6d91b4",
+    "./windows-between.js": "./windows-between.js?v=955d6d91b4",
+    "./windows-dictionary.js": "./windows-dictionary.js?v=955d6d91b4",
+    "./windows-open.js": "./windows-open.js?v=955d6d91b4",
+    "./windows-school.js": "./windows-school.js?v=955d6d91b4",
+    "./windows-state.js": "./windows-state.js?v=955d6d91b4",
+    "./windows-terms.js": "./windows-terms.js?v=955d6d91b4",
+    "./windows.js": "./windows.js?v=955d6d91b4",
+    "./workbench.js": "./workbench.js?v=955d6d91b4",
+    "./world.js": "./world.js?v=955d6d91b4"
+  }
+}
+</script>
+<script type="module">
+  import { startupError } from './startup.js';
+  const source = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+    !new URLSearchParams(location.search).has('release');
+  if (source) import('./game.js').catch(startupError);
+  else {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = './web/chunk.js?v=955d6d91b4';
+    document.head.append(link);
+    import('./web/game.js?v=955d6d91b4').catch(startupError);
+  }
+</script>
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="A third-person view of Lighthaven. Move with WASD. Drag to look around. Press Escape for help."></canvas>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="manaIcon" viewBox="0 0 24 24">
+    <path stroke="#ffe3a8" stroke-width="1.4" fill="#226657" d="M12 1 21.5 6.5V17.5L12 23 2.5 17.5V6.5Z"/>
+    <path fill="#60bd9d" d="M3 7 12 2 21 7V9L12 5 3 9Z"/>
+    <path fill="none" stroke="#fff3c9" stroke-width="1.9" stroke-linejoin="round" d="M7.5 16V8.5L12 13 16.5 8.5V16M12 5.8V9"/>
+  </symbol>
+  <symbol id="burst" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C18.8 13 18.9 13.4 32 16C19 18.8 18.8 19 16 32C13.2 19 13 18.8 0 16C13 13.2 13.2 13 16 0Z"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 28"><path stroke="currentColor" fill="#533b23" stroke-width="1.8" d="M12 1 22 14 12 27 2 14Z"/><path fill="currentColor" d="M12 5 19 14 12 23 5 14Z"/><path fill="#fffde3" d="m12 6 1 6 5 2-5 1-1 5-1-5-5-1 5-2Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 32 32"><circle fill="currentColor" cx="16" cy="16" r="6.1"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6.1 6.1l3 3m13.8 13.8 3 3m-19.8 0 3-3M22.9 9.1l3-3"/><circle cx="16" cy="16" r="9.1" stroke-width=".7"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 32 32"><path d="M26.8 21.4A12.1 12.1 0 1 1 11 4.6c-4 12.6 6.4 20.5 15.8 16.8ZM22 3l1.5 6.5L30 11l-6.5 1.5L22 19l-1.5-6.5L14 11l6.5-1.5Z" fill="currentColor"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 6c-2-2-6-3-10-2v14c4-1 8 0 10 2 2-2 6-3 10-2V4c-4-1-8 0-10 2v14"/><path d="M5 8q2.5-.4 4 .7M5 12q2.5-.4 4 .7M15 8.7q2-1 4-.7M15 12.7q2-1 4-.7"/></g></symbol>
+  <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="11" cy="8" rx="3.3" ry="5" transform="rotate(-14 11 8)"/><ellipse cx="21" cy="8" rx="3.3" ry="5" transform="rotate(14 21 8)"/><ellipse cx="4.7" cy="15" rx="3" ry="4.5" transform="rotate(-22 4 15)"/><ellipse cx="27.3" cy="15" rx="3" ry="4.5" transform="rotate(22 27 15)"/><path d="M16 14c-5 0-5 3-9 7-3 4-1 9 4 8 5-1.5 5-1.5 10 0 5 1 7-4 4-8-4-4-4-7-9-7Z"/></g></symbol>
+  <symbol id="mouse" viewBox="0 0 20 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="1.5" width="14" height="21" rx="7"/><path d="M3 10h14M10 1v9"/></g><path d="M9 3q-5 1-4.8 6H9Z" fill="currentColor"/></symbol>
+  <symbol id="swap" viewBox="0 0 30 30"><use href="#burst" x="1" y="6" width="22" height="22"/><use href="#burst" x="17" y="0" width="13" height="13"/><use href="#burst" x="21" y="18" width="8" height="8"/></symbol>
+  <symbol id="jump" viewBox="0 0 28 28"><path d="M6 19 14 11 22 19m-16-7 8-8 8 8M5 24h18" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="folders" viewBox="0 0 24 24"><path d="M2.5 6.1a1.65 1.65 0 0 1 1.65-1.65H9l2.36 2.46h8.5a1.74 1.74 0 0 1 1.64 1.68V18c0 1-.63 1.66-1.64 1.66H4.15A1.65 1.65 0 0 1 2.5 18ZM3 10h18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+  <symbol id="atlasIcon" viewBox="0 0 24 24"><path d="m2.6 5.1 6-2 6.8 2.4 6-2.15v15.5l-6 2.05-6.8-2.4-6 2.05Zm6-2v15.4m6.8-13v15.4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M3 5.5h9m6 0h3M3 12h2m6 0h10M3 18.5h10m6 0h2"/><circle cx="15" cy="5.5" r="2.48"/><circle cx="8" cy="12" r="2.48"/><circle cx="16" cy="18.5" r="2.48"/></g></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12 12 27 1 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="currentColor"/></symbol>
+<symbol id="gameCrest" viewBox="0 0 600 236">
+    <defs>
+      <linearGradient id="titleCream" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fffeef"/><stop offset=".59" stop-color="#fff4ce"/><stop offset="1" stop-color="#f8ce87"/>
+      </linearGradient>
+      <linearGradient id="titleGold" x2=".29" y2="1">
+        <stop stop-color="#fff8be"/><stop offset=".59" stop-color="#ffd481"/><stop offset="1" stop-color="#e89b47"/>
+      </linearGradient>
+      <g id="titleLetters">
+        <text x="300" y="177" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-size="136" letter-spacing="-4" font-weight="700" textLength="567" lengthAdjust="spacingAndGlyphs">Haven Cat</text>
+      </g>
+      <g id="bough" fill="#ffda8d">
+        <path d="M122 67q70 10 123-11-38 24-123 11zm83 0q-13 4-22 12 12-1 22-12zm17-3q-12 4-17 14 13-4 17-14zm-12 0q-7-8-20-9 8 8 20 9zm18-4q-4-9-16-12 5 8 16 12z"/>
+        <path d="M121 67q-11 2-15-3 8-3 15 3zM232 68q10-9 22-12-7 11-22 12z"/>
+        <path d="M163 40q.8 9 9 10-8.2.9-9 10-.8-9.1-9-10 8.2-1 9-10Z"/>
+        <circle cx="184" cy="47" r="1.8"/><circle cx="136" cy="58" r="1.6"/>
+      </g>
+    </defs>
+    <use href="#bough"/><use href="#bough" transform="translate(600) scale(-1 1)"/>
+    <g fill="url(#titleGold)">
+      <path d="M300 6a38 38 0 1 0 37 48c-13 14-35 12-46-1-11-13-9-35 9-47Z"/>
+      <path d="M304 36q5-3 12-1l6-6-.6 10q3 6-3 10l-1 4c9 4 8 13 9 17 4 1 12-4 19-4 12-1 16 9 8 11 1-5-3-7-8-6-8 2-13 7-26 6l-18-1q-5-3 2-6l1-12 2-6-.5-4q-6-5-5-10l-3-9Z"/>
+      <path d="M316 6q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11zm22 26q.8 7 7 8-6.2 1-7 8-.9-7-7-8 6-1 7-8z"/>
+      <circle cx="347" cy="22" r="2"/><circle cx="257" cy="26" r="2"/>
+    </g>
+    <use href="#titleLetters" fill="#61381c" stroke="#422614" stroke-linejoin="round" stroke-width="2.4" transform="translate(0,3)"/>
+    <use href="#titleLetters" fill="url(#titleCream)" stroke="#fff6cf" stroke-width=".65"/>
+    <g fill="#ffe298">
+      <text x="302" y="219" text-anchor="middle" font-family="Nunito,sans-serif" font-size="18" font-weight="900" letter-spacing="4.36" textLength="374" lengthAdjust="spacingAndGlyphs">A LIGHTHAVEN ADVENTURE</text>
+      <path d="M19 212l64-1.4 7-5 7 6.4-7 6-7-4.6zm562 0-64-1.4-7-5-7 6.4 7 6 7-4.6z"/>
+    </g>
+  </symbol>
+  <symbol id="evening" viewBox="0 0 1600 510">
+    <defs>
+      <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#50516d"/><stop offset="1" stop-color="#11223a"/></linearGradient>
+      <linearGradient id="inkHill" x2="0" y2="1"><stop stop-color="#11213b"/><stop offset="1" stop-color="#060e20"/></linearGradient>
+      <g id="oak" fill="currentColor">
+        <path d="M-14 5l6-85-15-41-30-15-17-26 16 8 12 17 20 5-5-31-16-25 12 7 12 15 7 31 12 27 14-41-8-36 12 7 3 24 24-19 19-4-6 10-18 5-19 26-8 36-5 54L15 6Z"/>
+        <path d="M-71-159q-29 3-33-18-6-14 18-20-11-9 2-18 8-12 26-8-4-15 16-16 7-16 27-8 14-14 26-2 16-4 23 12 29-3 27 18 23-7 29 11 24 0 21 21 17 19-4 25-2 14-30 12-10 12-20 0-12 0-11-13-21 1-21-13-11 8-31 3-9 13-24 4-15 26-41 10Z"/>
+        <ellipse cx="-76" cy="-151" rx="24" ry="15"/><ellipse cx="13" cy="-178" rx="21" ry="17"/>
+      </g>
+      <g id="row" fill="currentColor">
+        <path d="M1 0v-121h-10l58-55v-12l6-5 6 5v11l23 21v-21h15v37l52 6 17 14-5 1V0ZM157 0v-96h-9l22-21h103l25 21h-8V0Z"/>
+        <path fill="#ffce7c" d="M36-123h13v20H36zm23 0h13v20H59zm70 23h9v16h-9zM20-72h27v26H20zm76-7h9v18h-9zm78 4h20v21h-20zm39 0h19v21h-19zm42 8h13v15h-13Z"/>
+        <path stroke="currentColor" stroke-width="3" d="M13-62h35m-14-13v35m143-25h97m-91-14v32m40-32v32"/>
+      </g>
+      <g id="lamps" fill="none">
+        <path id="cable" d="M0 0 Q107 102 241 78 T514 12" />
+        <use href="#cable" stroke="#10192e" stroke-width="3"/>
+        <use href="#cable" stroke="#ffc878" stroke-width="6" stroke-dasharray=".1 33" stroke-linecap="round" transform="translate(0 5)"/>
+      </g>
+    </defs>
+    <path fill="url(#ridge)" d="M0 20Q65 56 110 38L263 82Q308 89 334 71L466 142l88 30 42-11 77 26 139 14 99-14 75-49 69 4 29-19 54 3 179-95 53 21 115-38 115 6V510H0Z"/>
+    <g color="#273551">
+      <use href="#row" transform="translate(369 255) scale(.48)"/><use href="#row" transform="translate(538 276) scale(.42)"/>
+      <use href="#row" transform="translate(1189 251) scale(-.52 .52)"/><use href="#row" transform="translate(1379 215) scale(-.73 .73)"/>
+      <use href="#oak" transform="translate(489 248) scale(.53)"/><use href="#oak" transform="translate(914 288) scale(.48)"/>
+      <path fill="currentColor" d="M0 121l464 102 106 9 66 17 254 15 150-39 274-58 286-84V510H0Z"/>
+    </g>
+    <g color="#15233e">
+      <use href="#oak" transform="translate(1184 316) scale(.89)"/><use href="#oak" transform="translate(541 312) scale(.61)"/>
+      <use href="#row" transform="translate(425 344) scale(-1.17 1.17)"/>
+      <use href="#row" transform="translate(1247 332) scale(1.22)"/>
+    </g>
+    <g fill="#0b1a31">
+      <path d="M624 239l104-32 56-40 11-22 5-23 6 23 10 22 56 40 104 32-6 10H630Z"/>
+      <path d="M647 252h306v8H647zM661 258h12v86h-12zm70 0h14v86h-14zm124 0h14v86h-14zm72 0h12v86h-12z"/>
+      <path d="M673 260q30 66 1 80h20l-3-19q20-14 26-61zm254 0q-30 66-1 80h-20l3-19q-20-14-26-61z"/>
+      <path fill="#ffda90" d="M796 266h8l5 9-4 11h-10l-4-11z"/>
+      <path stroke="#ffd68a" stroke-width="4" fill="none" stroke-dasharray=".01 14" stroke-linecap="round" d="M642 244H958"/>
+    </g>
+    <g transform="translate(146 82) scale(1.05 1.55) rotate(15)"><use href="#lamps"/></g>
+    <g transform="translate(1454 82) scale(-1.05 1.55) rotate(15)"><use href="#lamps"/></g>
+    <g color="#09172b"><use href="#oak" transform="translate(134 412) scale(1.48)"/><use href="#oak" transform="translate(1510 411) scale(-1.55 1.49)"/></g>
+    <path fill="url(#inkHill)" d="M0 226l168 43q62-41 126 3 34-32 80 1 6 13 34 13 41-24 79 17 38-16 77 13 46-25 105 4 31-30 73-9 65-14 110-1 120-24 155 0 31-19 62-9 67-42 112-24 94-36 120-41 53-39 99-3 44-28 85-6 53-23 115-27v310H0Z"/>
+  </symbol>
+</svg>
+
+<section id="loading" aria-label="Loading Haven Cat">
+  <div class="constellations" aria-hidden="true"></div>
+  <svg class="village" aria-hidden="true" viewBox="0 0 1600 510" preserveAspectRatio="xMidYMax slice"><use href="#evening" width="1600" height="510"/></svg>
+  <svg class="coverLogo" aria-hidden="true" viewBox="0 0 600 236"><use href="#gameCrest" width="600" height="236"/></svg>
+  <div class="load-meter">
+    <div id="loadTrack" role="progressbar" aria-label="Game loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="loadFill"></div>
+      <div id="loadWalker"><svg class="walkingCat" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true">
+        <path class="tip" d="M27 29C13 20 22 6 12 6 7 6 7 11 5 9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <g class="stride farther"><path d="M37 34q-2 9-8 12l-5 10q4 0 4 3h-9l4-17 3-11zm23-2 4 17 1 7q4 0 5 3h-10l-6-23Z"/></g>
+        <path d="M25 43q-7-6-2-16 5-9 20-6l15 3 6-3 2-10 7 6 7-1 6-6 .4 11 5 6q-1 5-10 6l-11 7-5 2-11-3-10-1-11 4Z"/>
+        <g class="stride closer"><path d="M38 31q0 11-5 15l1 10q4 0 5 3H29l-3-17 1-9zm32 3-2 16 1 6q6 0 6 3H64l-3-23z"/></g>
+      </svg></div>
+    </div>
+    <div class="load-status"><span id="loadStage" role="status">Opening Lighthaven</span><span id="loadCount"></span><strong id="loadNumber">0%</strong></div>
+  </div>
+</section>
+<section id="titleScreen" aria-label="Main menu" hidden>
+  <div class="fireflies" aria-hidden="true"></div>
+  <div class="title-panel">
+    <h1 aria-label="Haven Cat, a Lighthaven adventure"><svg class="coverLogo" aria-hidden="true" viewBox="0 0 600 236"><use href="#gameCrest" width="600" height="236"/></svg></h1>
+    <nav id="titleList" aria-label="Game">
+      <button id="continueGame" hidden><span>Continue</span><small id="continueInfo"></small></button>
+      <button id="newGame"><span>New Game</span></button>
+      <button id="titleFiles"><span>Save Files</span></button>
+      <button id="titleSettings"><span>Settings</span></button>
+      <a id="coverCredits" href="#" target="_blank" rel="noopener"><span>Credits</span></a>
+    </nav>
+    <div id="titleNotice" role="status"></div>
+  </div>
+  <div class="menu-keys" aria-hidden="true">
+    <span class="menu-keyboard"><kbd>↑</kbd><kbd>↓</kbd> Choose <kbd>Enter</kbd> Select</span>
+    <span class="menu-controller"><kbd>↕</kbd> Choose <kbd>A</kbd> Select</span>
+  </div>
+  <button id="themeMusic" title="Play Night Bus (M)" aria-pressed="false" aria-label="Play Night Bus">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12 21V7l12-3v14M12 11l12-3" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"/><g fill="currentColor" transform="rotate(-16 12 21)"><ellipse cx="8.2" cy="21" rx="5" ry="3.6"/><ellipse cx="20.5" cy="21.4" rx="5" ry="3.6"/></g></svg>
+    <span>Night Bus</span>
+    <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 4v14l12-7z" fill="currentColor"/></svg>
+    <span class="levels"><i></i><i></i><i></i><i></i></span>
+  </button>
+</section>
+<div id="enterShade" aria-hidden="true"></div>
+
+<div id="shade"></div>
+<main id="hud" aria-label="Play">
+  <section id="cantorControls" aria-label="Cantor photograph" hidden>
+    <div id="printLenses" aria-hidden="true" hidden>
+      <canvas width="384" height="384"></canvas>
+      <canvas width="384" height="384"></canvas>
+    </div>
+    <div class="printFooter">
+      <div class="printNote">
+        <strong id="printMessage" role="status"></strong>
+        <span id="printInput"></span>
+      </div>
+      <div class="printTools">
+        <button data-key="Space"><kbd>Space</kbd><span id="glassAction">Lift glass</span></button>
+        <button data-key="KeyE"><kbd>E</kbd><span id="pencilAction">Circle</span></button>
+        <button data-key="KeyF" id="checkPrint"><kbd>F</kbd>Check <span id="markCount"></span></button>
+        <button data-key="Escape"><kbd>Esc</kbd>Back</button>
+      </div>
+    </div>
+  </section>
+  <div id="bench" hidden>
+    <div><span id="benchLabel"></span><span id="benchReply" role="status"></span></div>
+    <div class="benchActions"><span id="benchMove">↑ ↓ ← → Choose</span>
+    <button data-key="KeyE"><kbd>E</kbd><span id="benchVerb">Ask</span></button>
+    <button data-key="KeyF"><kbd>F</kbd>Step back</button></div>
+  </div>
+  <div id="plateControls" class="brassStrip" hidden>
+    <span>Move or drag the red glass</span>
+    <button data-key="Space"><kbd>Space</kbd> Turn</button>
+    <button data-key="KeyV"><kbd>V</kbd> Flip</button>
+    <button data-key="KeyT"><kbd>T</kbd> Shutter</button>
+    <button data-key="KeyF"><kbd>F</kbd> Step back</button>
+  </div>
+  <div id="stereograph" hidden>
+    <div class="stereobox">
+      <div class="silver"><canvas width="1160" height="825" id="stereoView" aria-label="Two photographs of the top of the Lanterns"></canvas></div>
+      <div class="optic">
+        <div class="plateLetter">No. 18 <span>·</span> Monday</div>
+        <canvas width="394" height="394" id="stereoLens" aria-label="Magnified detail"></canvas>
+        <div class="needleLabel" aria-live="polite"></div>
+        <div class="stereoNumbers"></div>
+      </div>
+      <canvas width="1550" height="110" id="stereoRule" aria-hidden="true"></canvas>
+    </div>
+    <div class="slideInstruction"></div>
+    <div class="brassStrip"><button data-key="KeyF"><kbd>F</kbd> Step back</button></div>
+  </div>
+  <div id="scope" hidden>
+    <div id="bezel"><canvas width="960" height="960" id="etching"></canvas></div>
+    <div id="sighting"><b></b><span></span></div>
+    <div class="brassStrip"><span>Move or drag to aim</span><button data-key="KeyF"><kbd>F</kbd> Step back</button></div>
+  </div>
+  <button id="quest" type="button" data-key="KeyM" title="Open your journal (M)" aria-label="Open your journal">
+    <span class="portrait"><img id="face" src="assets/cat.png" alt=""><svg><use href="#burst"/></svg></span>
+    <span class="questCopy">
+      <span class="eyebrow"><span id="qch">Chapter I</span><i></i><span id="inv"></span></span>
+      <span id="qtitle">Two Blackouts</span>
+      <span id="objective"><svg><use href="#mark"/></svg><span id="goal">Meet Lumen by the gazebo</span><span id="intent"></span></span>
+    </span>
+  </button>
+  <div id="corner">
+    <div id="clock"><svg><use id="skyIcon" href="#sun"/></svg><span id="period">Afternoon</span></div>
+    <button id="wallet" type="button" data-key="KeyB" aria-label="Mana and bets" title="Mana and bets (B)"><svg aria-hidden="true"><use href="#manaIcon"/></svg><span id="mana">100</span><span id="unit">mana</span><span id="changeMana" role="status"></span></button>
+    <button id="saveButton" class="round" data-key="KeyP" aria-label="Save files (P)" title="Save files (P)"><svg><use href="#folders"/></svg></button>
+    <button class="round" data-key="Escape" title="Journal and controls (Esc)" aria-label="Pause and open the journal"><svg><use href="#book"/></svg></button>
+  </div>
+
+  <button id="mini" data-key="KeyM" title="Campus map (M)" aria-label="Open campus map">
+    <span id="compass"><canvas width="360" height="360" id="radar"></canvas></span>
+    <span id="zone">Courtyard</span>
+    <span id="mapButton"><kbd>M</kbd> Map</span>
+  </button>
+
+  <button id="guide" data-key="KeyQ" aria-label="Walk to the search area or stop"><div id="needle"><svg><use href="#mark"/></svg><i></i></div><span id="distance"></span></button>
+  <button id="walking" data-key="KeyQ" hidden><kbd>Q</kbd> Stop walking</button>
+  <div id="prompt" role="button" tabindex="0" data-key="KeyE" hidden><kbd>E</kbd><svg><use href="#paw"/></svg><span id="action"></span></div>
+  <div id="wallKeys" hidden><span><kbd>A</kbd><kbd>D</kbd> Scurry</span><span><kbd>Space</kbd> Jump</span><span><kbd>S</kbd> Drop</span></div>
+  <div id="windKeys" hidden>
+    <div class="windMode">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path fill="#e0994a" d="M1 24 20 2l19 22-14-3-5 10-5-10z"/><path fill="#fff3cc" d="M20 2 15 21 1 24zm0 0 19 22-13-5z"/><path fill="#d66546" d="M2 23 6 18.4 13 17 9 21.7zM38 23 34 18.4 27 17 31 21.7z"/><path fill="#90e0d1" d="M20 2v29l-5-10z"/></svg>
+      <span id="wingStatus"></span>
+    </div>
+    <div class="airKeys">
+      <span><kbd id="wingL">A</kbd><kbd id="wingR">D</kbd> Steer</span>
+      <span><kbd id="wingW">W</kbd> Dive</span>
+      <span><kbd id="wingS">S</kbd> Slow</span>
+    </div>
+    <div class="airStick">← → Steer　↑ Dive　↓ Slow</div>
+  </div>
+  <div id="pressure" hidden><b>Ignition</b><span id="charge"></span><div><i id="needleLine"></i></div></div>
+  <div id="toast"  role="status" aria-live="polite"><span id="big"></span><small id="small"></small></div>
+  <div id="keyStrip">
+    <div class="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><kbd>Shift</kbd> Run</span><span><kbd>Space</kbd> Jump</span></div>
+    <div class="keys"><span><svg><use href="#mouse"/></svg> Drag to look</span><span id="walkKey"><kbd>Q</kbd> Walk to area</span><span><kbd>V</kbd> View</span></div>
+    <button id="change" data-key="KeyT" title="Change shape (T)"><svg><use href="#swap"/></svg><span>Double-click yourself to <b id="changeLabel">become a rat</b></span></button>
+  </div>
+  <div id="mobile">
+    <div id="stick"><div id="thumb"><svg><use href="#paw"/></svg></div></div>
+    <button id="leap" class="round" data-key="Space" aria-label="Jump"><svg><use href="#jump"/></svg></button>
+    <button id="magic" class="round" data-key="KeyT" aria-label="Transform"><svg><use href="#swap"/></svg></button>
+    <button id="eyes" class="round" data-key="KeyV" aria-label="Change view"><svg><use href="#eye"/></svg></button>
+    <button id="call" class="round" data-key="KeyF" aria-label="Call"><svg><use href="#paw"/></svg></button>
+  </div>
+  <button id="dialog" data-key="Enter" hidden><span id="who"></span><span id="say"></span><small><kbd>E</kbd> <span id="next">Next</span> ▸</small></button>
+  <section id="answers" role="group" aria-labelledby="question" hidden>
+    <div><span id="speaker"></span><p id="question"></p><div id="responses"></div></div>
+  </section>
+</main>
+
+<dialog id="journal" aria-labelledby="jt">
+  <div class="sheet">
+    <header>
+      <h1 id="jt"><svg><use href="#paw"/></svg><span id="placeName">Lighthaven</span></h1>
+      <nav aria-label="Journal pages">
+        <button id="mapTab" aria-pressed="true" aria-controls="mapPage" aria-keyshortcuts="M"><svg><use href="#atlasIcon"/></svg>Map</button>
+        <button id="filesTab" aria-pressed="false" aria-controls="filesPage" aria-keyshortcuts="P"><svg><use href="#folders"/></svg>Save files</button>
+        <button id="helpTab" aria-pressed="false" aria-controls="helpPage"><svg><use href="#tune"/></svg>Controls</button>
+      </nav>
+      <button id="close" aria-label="Resume game" title="Resume game (Esc)"><span>Esc</span><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </header>
+    <div id="mapPage">
+      <section id="log" aria-label="Story journal">
+        <div class="chapter-head"><div><span class="eyebrow" id="chapterName"></span><h2 id="chapterTitle"></h2></div>
+          <button id="expandLog" aria-label="Expand journal" aria-expanded="false" aria-controls="logContent"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+        </div>
+        <div id="logContent">
+          <p id="caseQuestion" hidden></p>
+          <button type="button" id="leadToggle" aria-controls="list" aria-expanded="false" hidden>Show leads</button>
+          <div id="list"></div>
+          <div id="branches" hidden></div>
+          <details id="bets"><summary><svg><use href="#manaIcon"/></svg><span id="funds"></span></summary><div id="ledger"></div></details>
+          <details id="notesLog" hidden><summary>Field notes</summary><div id="notesText"></div></details>
+          <details id="memories" hidden><summary>Earlier chapters</summary><div id="recollection"></div></details>
+          <div id="naps" hidden></div>
+        </div>
+      </section>
+      <div id="atlas">
+        <canvas id="map" tabindex="0" aria-label="Campus map. North is up. Drag or use arrows to pan. Use plus and minus to zoom."></canvas>
+        <button id="floorSwitch" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5-10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span></span></button>
+        <div id="mapTools">
+          <button id="mapHome" aria-label="Centre on me" title="Centre on me"><svg><use href="#locate"/></svg></button>
+          <button id="mapFit" aria-label="Show whole campus" title="Show whole campus"><svg><use href="#fit"/></svg></button>
+          <button id="mapPlus" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button id="mapMinus" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        </div>
+        <div class="legend"><span><i class="you"></i>You</span><span id="searchLegend"><i class="area"></i>Search area</span><span id="doorLegend"><i class="door"></i>Door</span><span id="tramLegend" hidden><i class="tram"></i>Tram</span><span id="switchLegend" hidden><i class="switch"></i>Switch</span><span id="napLegend" hidden><svg><use href="#moon"/></svg>Catnap</span></div>
+      </div>
+    </div>
+    <section id="filesPage" aria-label="Save files" hidden></section>
+    <div id="helpPage" hidden>
+      <div><h2>On your paws</h2>
+        <dl>
+          <dt>Move</dt><dd>W A S D or arrows</dd>
+          <dt>Walk to a spot</dt><dd>Click the ground</dd>
+          <dt>Walk to area or stop</dt><dd>Q or Walk on the map</dd>
+          <dt>Look / recenter</dt><dd>Drag / R</dd>
+          <dt>Lock / release mouse</dt><dd>L</dd>
+          <dt>Run / stalk</dt><dd>Hold Shift / C</dd>
+          <dt>Jump</dt><dd>Space</dd>
+          <dt>Talk or use</dt><dd>E</dd>
+          <dt>Meow or squeak</dt><dd>F</dd>
+          <dt>Change shape</dt><dd>Double-click yourself or T</dd>
+          <dt>Eye-level view</dt><dd>V</dd>
+          <dt>Catnap / wake</dt><dd>G</dd>
+          <dt>Hide the display</dt><dd>H</dd>
+          <dt>Zoom</dt><dd>Mouse wheel</dd>
+          <dt>Map / pause</dt><dd>M / Esc</dd>
+          <dt>Save files</dt><dd>P</dd>
+          <dt>Field notes</dt><dd>N</dd>
+          <dt>Mana and recent bets</dt><dd>B</dd>
+        </dl>
+      </div>
+      <div class="preferences"><h2 class="preferenceTitle">Game settings</h2>
+        <h2>Touch and controller</h2>
+        <p>On a touchscreen, drag the paw to move and push it to the rim to run. Swipe to look, pinch to zoom and double-tap your animal to transform.</p>
+        <p>On a controller, use the sticks to move and look, RT to run, A to jump, B to talk, X to call and Y to transform.</p>
+        <div id="mix" role="group" aria-label="Volume">
+          <label>Effects<input id="effectsVolume" type="range" min="0" max="100"><output for="effectsVolume"></output></label>
+          <label>Ambience<input id="ambienceVolume" type="range" min="0" max="100"><output for="ambienceVolume"></output></label>
+          <label>Music<input id="musicVolume" type="range" min="0" max="100"><output for="musicVolume"></output></label>
+        </div>
+        <div class="options"><button id="tracking">Camera · Follow</button><button id="assist">Steering help on</button><button id="sound">Sound on</button><button id="quality">Graphics · Auto</button><button id="home">Return to courtyard</button><button id="manage">Manage saves</button><a id="devLink" hidden href="?dev" target="_blank" rel="noopener">Dev mode ↗</a></div>
+      </div>
+    </div>
+    <footer><a href="credits.html" target="_blank" rel="noopener">Credits</a><button id="saved"></button><button id="toTitle" hidden>Title screen</button><button id="resume">Resume <span>▸</span></button></footer>
+  </div>
+</dialog>
+<section id="events" aria-label="Current activity" tabindex="-1" hidden>
+  <div id="taskHead">
+    <div id="measure">
+      <strong id="amount"></strong><span id="counter"></span>
+      <span id="cue" aria-live="polite"></span>
+      <span id="taskTrack"><i id="taskFill"></i></span>
+    </div>
+    <button class="round" id="pauseTask" aria-label="Pause" title="Pause (Esc)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+  </div>
+  <canvas id="notes" aria-label="Play each note as it touches the gold line" hidden></canvas>
+  <div id="direction"></div>
+  <div id="gamePad" hidden></div>
+  <div id="interval" hidden>
+    <div role="dialog" aria-labelledby="restTitle">
+      <h2 id="restTitle"></h2>
+      <div><button id="again"></button><button id="leaveTask">Step away</button></div>
+    </div>
+  </div>
+</section>
+
+<div id="err" role="alert" hidden></div>
+<noscript>This game needs JavaScript and WebGL 2.</noscript>
+</body>
+</html>
